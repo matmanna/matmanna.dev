@@ -151,7 +151,7 @@ Object.entries(classMap).forEach(([orig, short]) => {
 
   // 1. Base class: .flex-row → .c6
   const basePattern = String.raw`\.` + escaped;
-  const baseRegex = new RegExp(basePattern + '(?=[{:, >.])', 'g');
+  const baseRegex = new RegExp(basePattern + '(?=[{:, >.)\[~+])', 'g');
   html = html.replace(baseRegex, '.' + short);
 
   // 2. Dark variant: .dark\:flex-row → .c6  
@@ -159,7 +159,7 @@ Object.entries(classMap).forEach(([orig, short]) => {
     const baseClass = orig.slice(5);
     let baseEscaped = baseClass.replace(/-/g, String.raw`\-`);
     const darkPattern = String.raw`\.dark\\:` + baseEscaped;
-    const darkRegex = new RegExp(darkPattern + '(?=[{:, >.])', 'g');
+    const darkRegex = new RegExp(darkPattern + '(?=[{:, >.)\[~+])', 'g');
     html = html.replace(darkRegex, '.' + short);
   }
 
@@ -170,7 +170,7 @@ Object.entries(classMap).forEach(([orig, short]) => {
     const baseEscaped = baseClass.replace(/-/g, String.raw`\-`);
 
     const respPattern = String.raw`\.` + prefix + String.raw`\\:` + baseEscaped;
-    const respRegex = new RegExp(respPattern + '(?=[{:, >.])', 'g');
+    const respRegex = new RegExp(respPattern + '(?=[{:, >.)\[~+])', 'g');
     html = html.replace(respRegex, '.' + short);
   }
 
@@ -183,7 +183,7 @@ Object.entries(classMap).forEach(([orig, short]) => {
     // But in JS string, that's '\\\\[' (two backslashes in string = one in regex)
     const cssClass = orig.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
     const arbiPattern = '.' + cssClass;
-    const arbiRegex = new RegExp(arbiPattern + '(?=[{:, >.])', 'g');
+    const arbiRegex = new RegExp(arbiPattern + '(?=[{:, >.)\[~+])', 'g');
     html = html.replace(arbiRegex, '.' + short);
 
     // Dark + arbitrary
@@ -191,7 +191,7 @@ Object.entries(classMap).forEach(([orig, short]) => {
       const baseClass = orig.slice(5);
       const cssClass2 = baseClass.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
       const darkArbiPattern = '.dark\\\\:' + cssClass2;
-      const darkArbiRegex = new RegExp(darkArbiPattern + '(?=[{:, >.])', 'g');
+      const darkArbiRegex = new RegExp(darkArbiPattern + '(?=[{:, >.)\[~+])', 'g');
       html = html.replace(darkArbiRegex, '.' + short);
     }
 
@@ -201,7 +201,7 @@ Object.entries(classMap).forEach(([orig, short]) => {
       const prefix = orig.match(/^(sm|md|lg|xl|2xl):/)[1];
       const cssClass2 = baseClass.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
       const respArbiPattern = '.' + prefix + '\\\\:' + cssClass2;
-      const respArbiRegex = new RegExp(respArbiPattern + '(?=[{:, >.])', 'g');
+      const respArbiRegex = new RegExp(respArbiPattern + '(?=[{:, >.)\[~+])', 'g');
       html = html.replace(respArbiRegex, '.' + short);
     }
   }
