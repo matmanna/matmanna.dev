@@ -1,6 +1,11 @@
 {% capture file %}main.{{ include.palette }}.html{% endcapture %}
 {% include palettes/{{ file }} %}
 <style>
+    /* Headings use the body serif, not the theme's sans-serif */
+    .prose h1 {
+        font-family: inherit;
+    }
+
     h3 {
         display: block;
         gap: 0;

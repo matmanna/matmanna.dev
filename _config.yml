@@ -44,3 +44,7 @@ collections:
 
 sass:
   sourcemap: never
+
+exclude:
+  - PRODUCT.md
+  - DESIGN.md

@@ -1,0 +1,41 @@
+# homepage data for /next/
+# featured: project file names from _projects, in display order.
+#   secures: optional orgs shown as logo badges after "secures:".
+#   blurb overrides the project's description on the card (keep it to about
+#   110 characters so it fits three lines); now is an optional "currently" line.
+featured:
+  - slug: the-twist
+    blurb: A remote-control &amp; preset-playlist module for LT amps, built on my reverse-engineered <a href="https://pypi.org/project/ltamp/">LtAmp.py</a> library.
+  - slug: mytholog
+    blurb: An offensive security factory for Mythos-class agents that redteam and validate leads.
+    secures:
+      - { name: Scratch, logo: scratch, url: "https://www.scratchfoundation.org" }
+      - { name: Hack Club, logo: hackclub, url: "https://hackclub.com" }
+      - { name: Canvas, logo: canvas, url: "https://www.instructure.com/canvas" }
+      - { name: GitLab, logo: gitlab, url: "https://about.gitlab.com" }
+      - { name: Penn State, logo: psu, url: "https://www.psu.edu" }
+  - slug: slacker-news
+    blurb: Hack Club's official newspaper, rebuilt with Astro delivering info to 100k
+  - slug: bunker
+    blurb: "The members' hub for Builders Collective at Penn State: events, check-ins, judging and funding."
+  - slug: o-fn
+    blurb: A life-sized board game built on industrial tech, made for community outreach.
+  - slug: betterbill
+    blurb: Snap a hospital bill, finds charges worth disputing (w/ evidence), and advocates for you live
+
+# shield badges at the bottom of the sidebar
+badges:
+  - { href: "https://github.com/matmanna", src: github, alt: GitHub, w: 46 }
+  - { href: "https://linkedin.com/in/matmanna", src: linkedin, alt: LinkedIn, w: 37 }
+  - { href: "https://bsky.app/profile/matmanna.dev", src: bluesky, alt: Bluesky, w: 47 }
+  - { href: "https://tangled.sh/matmanna", src: tangled, alt: Tangled, w: 57 }
+  - { href: "https://x.com/matmanna_", src: x, alt: X, w: 35 }
+  - { href: "https://devpost.com/matmanna", src: devpost, alt: Devpost, w: 51 }
+  - { href: "https://matmanna.itch.io/", src: itch, alt: Itch.io, w: 49 }
+  - { href: "https://pypi.org/user/matmanna/", src: pypi, alt: PyPI, w: 51 }
+  - { href: "https://rubygems.org/profiles/matmanna", src: rubygems, alt: RubyGems, w: 57 }
+  - { href: "https://gitlab.com/matmanna", src: gitlab, alt: GitLab, w: 45 }
+  - { href: "https://youtube.com/@matmannadev", src: youtube, alt: YouTube, w: 49 }
+  - { href: "https://instagram.com/matmanna", src: instagram, alt: Instagram, w: 37 }
+  - { href: "mailto:yo@matmanna.dev", src: mail, alt: Email, w: 51 }
+  - { src: discord-short, alt: "Discord (@matmanna)", w: 46 }

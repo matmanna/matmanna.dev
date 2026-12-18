@@ -4,6 +4,7 @@ title: Fraud Squad
 description:  Member and analyst for the selective internal team responsible for preventing thousands of dollars in distributed organizational losses
 image: /assets/images/projects/joe.avif
 start_date: 2026-06-25
+end_date: 2026-12-01
 org: [ "hack club" ]
 tags:
   - Data Analysis

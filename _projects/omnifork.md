@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Omnifork
-description: Every forge, one bench. A social-coding home for people and projects spread across GitHub, GitLab, Tangled, Codeberg and more.
+description:  A social-coding workbench for people and projects spread across GitHub, GitLab, Tangled, Codeberg and more.
 image: /assets/images/projects/omnifork.webp
 card_image: /assets/images/projects/cards/omnifork-card.webp
 start_date: 2026-10-30

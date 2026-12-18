@@ -8,6 +8,8 @@ pages:
     url: /blog
   - title: now
     url: /now
+  - title: resume
+    url: /resume.pdf
   - title: subscribe
     url: "/feed.xml"
   - title: contact
