@@ -9,8 +9,8 @@ pages:
   - title: now
     url: /now
   - title: resume
-    url: /resume.pdf
+    url: https://cv.matmanna.dev
   - title: subscribe
-    url: "/feed.xml"
+    url: /blog/#subscribe
   - title: contact
-    url: "#contact"
+    url: /#contact

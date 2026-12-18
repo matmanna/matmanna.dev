@@ -1,0 +1,10 @@
+  <nav class="hx-bar" aria-label="Site">
+    <div class="hx-links">
+      {%- for pg in site.data.nav.pages -%}
+        {%- assign href = pg.url -%}
+        {%- assign here = false -%}{%- if include.current == pg.title -%}{%- assign here = true -%}{%- endif -%}
+        <a href="{{ href | relative_url }}"{% if here %} aria-current="page"{% endif %}>/{{ pg.title }}</a>
+      {%- endfor -%}
+      <script>(function(){var o=document.getElementById("theme-toggle");if(o)o.removeAttribute("id")})()</script><span class="hx-toggle" id="theme-toggle" role="button" tabindex="0" aria-label="Change color theme"></span><script>applyTheme()</script>
+    </div>
+  </nav>

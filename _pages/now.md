@@ -1,8 +1,8 @@
 ---
-layout: page
+layout: default
 title: Now
-description: the future is
-footnotes: false
+description: What I'm working on right now
+permalink: /now/
 ---
 
-
+{% include hx/now.html %}

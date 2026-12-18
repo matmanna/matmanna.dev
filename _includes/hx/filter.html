@@ -1,0 +1,25 @@
+<script>
+  (function () {
+    var bar = document.querySelector('.hx-flags');
+    if (!bar) return;
+    var buttons = bar.querySelectorAll('button'), rows = document.querySelectorAll('[data-flags]'), none = document.querySelector('.hx-none');
+    function apply(f) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
+      var seen = 0;
+      rows.forEach(function (r) { var hit = f === 'all' || (' ' + r.dataset.flags + ' ').indexOf(' ' + f + ' ') > -1; r.hidden = !hit; if (hit) seen++; });
+      document.querySelectorAll('.hx-year').forEach(function (y) {
+        var any = y.querySelector('[data-flags]:not([hidden])');
+        y.hidden = !any;
+        var jump = document.querySelector('.hx-jump a[href="#' + y.id + '"]');
+        if (jump) jump.hidden = !any;
+      });
+      if (none) none.hidden = seen > 0;
+      var url = new URL(location.href);
+      if (f === 'all') url.searchParams.delete('f'); else url.searchParams.set('f', f);
+      history.replaceState(null, '', url);
+    }
+    bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) apply(b.dataset.f); });
+    var start = new URL(location.href).searchParams.get('f');
+    if (start && bar.querySelector('button[data-f="' + start + '"]')) apply(start);
+  })();
+</script>

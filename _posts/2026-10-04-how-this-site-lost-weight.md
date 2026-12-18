@@ -2,6 +2,7 @@
 layout: post
 title: How This Site Lost Weight
 description: How the matmanna.dev homepage went from a 1.5 MB peak to about 130 KB, with commits, measurements, and a look at what actually compresses.
+topic: this-site
 tags: ["performance", "jekyll", "tailwind", "images"]
 ---
 

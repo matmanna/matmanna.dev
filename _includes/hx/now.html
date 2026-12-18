@@ -1,0 +1,61 @@
+{%- assign live = site.projects | where_exp: "p", "p.hidden != true" | where_exp: "p", "p.end_date == nil" | sort: "start_date" | reverse -%}
+{%- assign latest = site.posts | first -%}
+{% include hx/styles.html %}
+{% include hx/index-styles.html %}
+<style>
+  .hx .hx-now-big { font-size: 1.25rem; line-height: 1.6; }
+  .hx .hx-now-big li + li { margin-top: .5rem; }
+  .hx-now-sec { margin-top: 2.8rem; }
+  .hx .hx-now-sec > h2 { margin-bottom: 1rem; }
+</style>
+<div class="hx not-prose hx-nav-b">
+  {% include hx/bar.html current="now" %}
+  <aside class="hx-side">
+    {% include hx/identity.html %}
+    <div class="hx-foot">{% include hx/subscribe.html %}{% include hx/elsewhere.html %}</div>
+  </aside>
+  <div class="hx-main">
+    <div class="hx-head">
+      <h1 class="no_anchor" style="view-transition-name: section-head">right <code class="mono">:now</code> i'm</h1>
+    </div>
+    <div class="hx-now-big">{% include hx/now-list.html %}</div>
+
+    <section class="hx-now-sec" aria-labelledby="hx-live">
+      <h2 id="hx-live" class="no_anchor">still <code class="mono">:building</code></h2>
+      <ol>
+        {%- for e in live limit: 5 -%}
+          {%- assign img = e.card_image | default: e.image -%}
+          <li class="hx-row">
+            <a class="thumb" href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true" data-vt="i-{{ e.slug }}">{%- if img -%}<img src="{{ img | relative_url }}" alt="" width="224" height="168" loading="lazy">{%- endif -%}{%- if e.preview.video -%}<video data-src="{{ e.preview.video | relative_url }}" muted loop playsinline preload="none"></video>{%- endif -%}</a>
+            <div class="txt">
+              <h3 class="no_anchor" data-vt="t-{{ e.slug }}"><a href="{{ e.url | relative_url }}">{{ e.title | strip }}</a></h3>
+              <p class="say">{{ e.description | strip }}</p>
+            </div>
+            <span></span>
+            <span class="when mono">{{ e.start_date | date: "%b %Y" | downcase }}</span>
+          </li>
+        {%- endfor -%}
+      </ol>
+      <p class="hx-more"><a href="/projects/?f=active">all active projects</a></p>
+    </section>
+
+    {%- if latest -%}
+    <section class="hx-now-sec" aria-labelledby="hx-lastpost">
+      <h2 id="hx-lastpost" class="no_anchor">last <code class="mono">:written</code></h2>
+      <ol>
+        <li class="hx-row hx-post">
+          <span class="when mono">{{ latest.date | date: "%b %-d" | downcase }}</span>
+          <div class="txt">
+            <h3 class="no_anchor" data-vt="t-{{ latest.slug }}"><a href="{{ latest.url | relative_url }}">{{ latest.title | strip }}</a></h3>
+            <p class="say">{{ latest.description | remove: "\" | strip }}</p>
+          </div>
+          <span></span>
+        </li>
+      </ol>
+    </section>
+    {%- endif -%}
+    {% include hx/cups.html %}
+  </div>
+</div>
+{% include hx/script.html %}
+{% include hx/corner.html %}

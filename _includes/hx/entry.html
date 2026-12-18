@@ -1,0 +1,114 @@
+{%- assign e = page -%}
+{%- assign body = content -%}
+{%- assign post = false -%}{%- if page.collection == "posts" -%}{%- assign post = true -%}{%- endif -%}
+{%- if post -%}
+  {%- assign list = site.posts -%}
+  {%- assign year = e.date | date: "%Y" -%}
+{%- else -%}
+  {%- assign list = site.projects | where_exp: "p", "p.hidden != true" | sort: "start_date" | reverse -%}
+  {%- assign year = e.start_date | date: "%Y" -%}
+{%- endif -%}
+{%- assign newer = nil -%}{%- assign older = nil -%}
+{%- for x in list -%}{%- if x.url == e.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- if i > 0 -%}{%- assign j = i | minus: 1 -%}{%- assign newer = list[j] -%}{%- endif -%}
+{%- assign j = i | plus: 1 -%}{%- assign older = list[j] -%}
+{%- assign img = e.image -%}
+{%- assign won = "" -%}{%- assign oss = false -%}
+{%- for l in e.links -%}{%- if l.icon contains "trophy" -%}{%- capture won -%}{{ won }}{% if won != "" %}, {% endif %}{{ l.title | strip }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
+{%- assign heads = body | split: '<h2 id="' -%}
+{% include hx/styles.html %}
+{% include hx/index-styles.html %}
+{% include hx/entry-styles.html %}
+<div class="hx not-prose hx-nav-b hx-entry">
+  {%- if post -%}{% include hx/bar.html current="blog" %}{%- else -%}{% include hx/bar.html current="projects" %}{%- endif -%}
+  <aside class="hx-side">
+    {% include hx/identity.html %}
+    {%- if post -%}
+      {%- if heads.size > 1 -%}
+      <nav aria-label="Contents">
+        <p class="k">in this <code class="mono">:post</code></p>
+        <ol class="hx-toc">
+          {%- for h in heads offset: 1 -%}
+            {%- assign hid = h | split: '"' | first -%}
+            {%- assign htext = h | split: '</h2>' | first | split: '">' | shift | join: '">' | strip_html | strip -%}
+            <li><a href="#{{ hid }}">{{ htext }}</a></li>
+          {%- endfor -%}
+        </ol>
+      </nav>
+      {%- endif -%}
+    {%- else -%}
+      <div>
+        <p class="k">the <code class="mono">:facts</code></p>
+        <ul class="hx-facts">
+          <li><span class="mono">when</span>{{ e.start_date | date: "%b %Y" | downcase }}{% if e.end_date %}{% assign a = e.start_date | date: "%b %Y" %}{% assign b = e.end_date | date: "%b %Y" %}{% if a != b %} to {{ e.end_date | date: "%b %Y" | downcase }}{% endif %}{% else %}, still going{% endif %}</li>
+          {%- if e.activity_status -%}<li><span class="mono">status</span>{{ e.activity_status }}</li>{%- endif -%}
+          {%- if e.tags -%}<li><span class="mono">tags</span>{{ e.tags | join: ", " | downcase }}</li>{%- endif -%}
+          {%- if won != "" -%}<li><span class="mono">won</span><span class="gold">{{ won }}</span></li>{%- endif -%}
+        </ul>
+      </div>
+      {%- if e.links -%}
+      <div>
+        <p class="k">go <code class="mono">:see</code></p>
+        <div class="hx-go">
+          {%- for l in e.links -%}<a href="{{ l.url }}" class="{% if forloop.first %}loud{% endif %}{% if l.icon contains 'trophy' %} prize{% endif %}">{% include icon.html name=l.icon class="ico" %}{{ l.title | strip }}</a>{%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+    {%- endif -%}
+    <div class="hx-foot">{%- if post -%}{% include hx/subscribe.html %}{%- endif -%}{% include hx/elsewhere.html %}</div>
+  </aside>
+
+  <div class="hx-main">
+    <article>
+      <p class="hx-crumb mono" style="view-transition-name: section-head">
+        {%- if post -%}<a href="/blog/">thoughts i've</a> <code>:written</code> / {{ year }}
+        {%- else -%}<a href="/projects/">everything i've</a> <code>:built</code> / {{ year }} / {{ e.slug }}{%- endif -%}
+      </p>
+      <header class="hx-hero{% if img and post == false %} has-media{% endif %}">
+        <div>
+          {%- if post -%}
+            {%- assign mins = body | strip_html | number_of_words | divided_by: 220 | at_least: 1 -%}
+            <p class="meta mono">{{ e.date | date: "%b %-d, %Y" | downcase }} · {% if e.external %}on {{ e.external | split: "/" | slice: 2 | first }}{% else %}{{ mins }} min{% endif %}</p>
+          {%- else -%}
+            <p class="meta mono">{{ e.start_date | date: "%b %Y" | downcase }} -&gt; {% if e.end_date %}{{ e.end_date | date: "%b %Y" | downcase }}{% else %}now{% endif %}</p>
+          {%- endif -%}
+          <h1 class="no_anchor" data-vt="t-{{ e.slug }}">{{ e.title | strip }}</h1>
+          <p class="say">{{ e.description | remove: "\" | strip }}</p>
+        </div>
+        {%- if img and post == false -%}
+        <div class="hx-hero-media" data-vt="i-{{ e.slug }}">
+          <img src="{{ img | relative_url }}" alt="" loading="eager">
+          {%- if e.preview.video -%}<video data-src="{{ e.preview.video | relative_url }}" muted loop playsinline preload="none"></video>{%- endif -%}
+        </div>
+        {%- endif -%}
+      </header>
+      <div class="hx-prose">
+        {%- if e.external -%}
+          <p>This one lives on {{ e.external | split: "/" | slice: 2 | first }}.</p>
+          <p><a class="hx-out" href="{{ e.external }}">Read it there</a></p>
+        {%- else -%}
+          {{ body }}
+        {%- endif -%}
+      </div>
+    </article>
+    <nav class="hx-near" aria-label="{% if post %}More posts{% else %}More projects{% endif %}">
+      {%- if older -%}<a href="{{ older.url | relative_url }}"><span class="mono">:prev</span> {{ older.title | strip }}</a>{%- else -%}<span class="mono end">{% if post %}first post{% else %}first project{% endif %}</span>{%- endif -%}
+      {%- if newer -%}<a class="nx" href="{{ newer.url | relative_url }}">{{ newer.title | strip }} <span class="mono">:next</span></a>{%- else -%}<span class="mono end">{% if post %}newest post{% else %}newest project{% endif %}</span>{%- endif -%}
+    </nav>
+    {% include hx/cups.html %}
+  </div>
+</div>
+{% include hx/script.html %}
+<script>
+  (function () {
+    var links = document.querySelectorAll('.hx-toc a');
+    if (!links.length || !window.IntersectionObserver) return;
+    var map = {};
+    links.forEach(function (a) { var h = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (h) map[h.id] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { links.forEach(function (a) { a.removeAttribute('aria-current'); }); var a = map[en.target.id]; if (a) a.setAttribute('aria-current', 'true'); } });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  })();
+</script>
+{% include hx/corner.html %}
