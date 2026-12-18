@@ -30,6 +30,10 @@ skills:
     icon: fa-solid fa-code
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  tint: "#FFFFFF"
+  icon: /assets/previews/pointmaxx-icon.svg
+  video: /assets/previews/pointmaxx.mp4
 ---
 
 Pointmaxx is a personal agent for credit card rewards. It looks at the store you're about to pay, checks the cards you carry, and tells you which one earns the most, through a Chrome extension at checkout, a text agent you can message from a store, and a web wallet.

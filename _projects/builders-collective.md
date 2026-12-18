@@ -24,6 +24,10 @@ skills:
     icon: fa-solid fa-paintbrush
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  tint: "#0B1320"
+  icon: /assets/previews/builders-collective-icon.svg
+  video: /assets/previews/builders-collective.mp4
 ---
 
 The site for Builders Collective at Penn State, where I'm an engineer. It's home to the club's events, team and applications, including c0mpiled-15, a seven-hour, two-track build day at the Engineering Design & Innovation Building.

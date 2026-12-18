@@ -28,6 +28,9 @@ skills:
     icon: fa-solid fa-gamepad
   - name: Audio Design
     icon: fa-solid fa-music
+preview:
+  tint: "#1A171E"
+  video: /assets/previews/harmonic-heights.mp4
 ---
 
 Harmonic Heights was developed in under 96 hours for GMTK 2024 and combines rhythm mechanics with city-building progression.

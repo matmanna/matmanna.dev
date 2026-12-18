@@ -25,6 +25,9 @@ skills:
     icon: fa-solid fa-gamepad
   - name: Systems Design
     icon: fa-solid fa-diagram-project
+preview:
+  tint: "#1C1620"
+  video: /assets/previews/big-os-loop-lab.mp4
 ---
 
 Big O's Loop Lab is a visual-programming puzzle prototype built quickly for GMTK 2025 and then continued as a work-in-progress demo.

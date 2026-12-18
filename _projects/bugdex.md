@@ -16,6 +16,10 @@ tags:
 skills:
   - name: Web Design
     icon: fa-solid fa-palette
+preview:
+  tint: "#151B19"
+  icon: /assets/previews/bugdex-icon.svg
+  video: /assets/previews/bugdex.mp4
 ---
 
 BugDex designs systems to keep people safe from hacking agents, focus on the human parts of creative work, run factories you can watch and trust, and protect forge communities from fracturing. The site is the front door for its products: mytholog, openmotion, plinth and omnifork.

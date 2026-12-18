@@ -17,5 +17,8 @@ links:
   - title: src
     url: https://github.com/hackclub/marmalade
     icon: fa-brands fa-github
+preview:
+  tint: "#0A0A0A"
+  video: /assets/previews/marmalade.mp4
 ---
 

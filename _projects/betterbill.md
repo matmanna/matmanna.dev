@@ -36,6 +36,8 @@ skills:
     icon: fa-solid fa-code
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  video: /assets/previews/betterbill.mp4
 ---
 
 BetterBill checks a hospital bill line by line. Snap a photo or paste the text, confirm each line, and BetterBill flags duplicates, CMS unit-limit errors, mismatches with your insurance statement, and charges above the hospital's own published cash price, with a source behind every amount.

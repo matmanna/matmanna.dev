@@ -28,6 +28,10 @@ skills:
     icon: fa-solid fa-compass-drafting
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  tint: "#0B0A08"
+  icon: /assets/previews/mini-mentor-icon.webp
+  video: /assets/previews/mini-mentor.mp4
 ---
 
 MiniMentor is built around guided skill development, using profile and form-based matching to pair learners with mentors and support structured progress through direct communication.

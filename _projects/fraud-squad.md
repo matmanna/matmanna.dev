@@ -14,4 +14,7 @@ links:
   - title: Simulate getting banned by me
     url: https://fraud.hackclub.com/
     icon: fa-solid fa-up-right-from-square
+preview:
+  tint: "#000000"
+  video: /assets/previews/fraud-squad.mp4
 ---

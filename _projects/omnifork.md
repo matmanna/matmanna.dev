@@ -20,6 +20,13 @@ skills:
     icon: fa-solid fa-sitemap
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  tint: "#19181D"
+  icon: /assets/previews/omnifork-icon.svg
+  video: /assets/previews/omnifork.mp4
+  stills:
+    - src: /assets/previews/omnifork-phone.webp
+      shape: phone
 ---
 
 Omnifork is a forge-neutral social-coding control plane: one frontend for people and projects spread across GitHub, GitLab, Tangled, Forgejo, Gitea, Codeberg, Bitbucket and SourceHut. It isn't another forge; each connected forge stays the source of truth, while Omnifork indexes portable information, adds a social layer you control, and routes actions back to the right host.

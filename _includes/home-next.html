@@ -62,10 +62,6 @@
   .hx-side > .hx-me { border-top: 0; padding-top: 0; }
   .hx-me img { display: block; width: 100%; height: auto; margin: 0; border-radius: 6px; background: var(--well); transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
   .hx-me { position: relative; }
-  .hx-me img.clear { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: inherit; opacity: 0; transition: opacity .25s ease-out, transform .4s cubic-bezier(.16, 1, .3, 1); }
-  .hx-me img.clear:not([src]) { display: none; }
-  .hx-me:hover img.clear, .hx-me:focus img.clear { opacity: 1; }
-  .hx-me:focus { outline: none; }
   .hx-me:hover img { transform: rotate(-1deg) scale(1.01); }
   .hx-sub p { font-size: .92rem; line-height: 1.5; color: var(--soft); margin-bottom: .4rem; }
   .hx-sub form { display: flex; align-items: center; gap: .7rem; }
@@ -74,7 +70,7 @@
   .hx-sub button { font: inherit; font-size: .9rem; font-weight: 700; line-height: 1; color: var(--ground); background: var(--ink); border: 0; border-radius: 4px; padding: .45rem .8rem; cursor: pointer; transition: background-color .15s, transform .15s; }
   .hx-sub button:hover { background: var(--body); }
   .hx-sub button:active { transform: translateY(1px); }
-  .shields { display: flex; flex-wrap: wrap; gap: .3rem .25rem; }
+  .shields { display: flex; flex-wrap: wrap; gap: .5rem .25rem; }
   .shields img { display: block; height: 20px; width: auto; margin: 0; }
   .shields a { transition: transform .2s cubic-bezier(.16, 1, .3, 1); }
   .shields a:hover { transform: translateY(-2px); }
@@ -86,9 +82,10 @@
   .hx-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .hx-card { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: .9rem; align-items: start; padding: .6rem; border-radius: 6px; background: var(--well); transition: background-color .2s; }
   .dark .hx-card { background: #151210; }
-  .hx-card > a { display: block; overflow: hidden; border-radius: 4px; align-self: stretch; }
+  .hx-card > a { display: block; position: relative; overflow: hidden; border-radius: 4px; align-self: stretch; }
+  .hx-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease-out; pointer-events: none; }
+  .hx-card video.on { opacity: 1; }
   .hx-card img.shot { display: block; width: 100%; height: 100%; min-height: 7.5rem; object-fit: cover; margin: 0; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
-  .hx-card:hover img.shot { transform: scale(1.04); }
   .hx-card .txt { display: flex; flex-direction: column; gap: .3rem; padding: .15rem .2rem .15rem 0; align-self: stretch; }
   .hx-card h3 { font-size: 1.2rem; line-height: 1.2; font-weight: 700; color: var(--ink); }
   .hx-card .say { font-size: .95rem; line-height: 1.45; color: var(--body); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
@@ -113,6 +110,8 @@
     -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 14rem, #000 34rem); mask-image: linear-gradient(to right, transparent 0, transparent 14rem, #000 34rem); }
   .hx-heat i { display: block; border-radius: 2px; }
   .hx-heat:empty { display: none; }
+  @keyframes hx-tw { 0%, 55%, 100% { opacity: 1; } 78% { opacity: .22; } }
+  @media (prefers-reduced-motion: no-preference) { .hx-heat i.tw { animation: hx-tw var(--s) ease-in-out var(--d) infinite; } }
 
   /* right: logs */
   .hx-logs { margin-top: 3.2rem; display: flex; flex-direction: column; gap: 2.6rem; }
@@ -126,32 +125,59 @@
   .hx.hx.hx.hx.hx .hx-log li > a:hover::after { transform: translateX(3px) rotate(45deg); border-color: var(--ink); }
   .hx-log .won { justify-self: center; align-self: center; display: inline-flex; color: var(--gold); }
   .hx-wins { display: inline-flex; align-items: center; gap: .15em; color: var(--gold); font-weight: 600; white-space: nowrap; }
-  .hx-wins svg { width: .9em; height: .9em; fill: currentColor; }
-  .hx-log .won svg { width: .85rem; height: .85rem; fill: currentColor; }
+  .hx-wins svg { width: 1em; height: 1em; fill: currentColor; }
+  .hx-log .won svg { width: 1rem; height: 1rem; fill: currentColor; overflow: visible; }
+  .hx-log .won.lost { color: color-mix(in srgb, var(--gold) 55%, var(--faint)); }
+  .hx-log .lost .l { transform: translate(-5px, 2px) rotate(-8deg); transform-origin: 24px 57px; }
+  .hx-log .lost .r { transform: translate(5px, -2px) rotate(7deg); transform-origin: 40px 57px; }
   .hx-log li.over > a > * { opacity: .45; transition: opacity .2s; }
   .hx-log li.over > a:hover > *, .hx-log li.over > a:focus-visible > * { opacity: 1; }
+  .hx-log li.over > a > .won:not(.lost) { opacity: 1; }
   .hx-log .all { display: inline-block; margin-top: .6rem; font-size: .92rem; color: var(--soft); }
   .hx-pv { display: none; }
   @media (hover: hover) and (pointer: fine) {
     .hx-log li > a:hover { background: color-mix(in srgb, var(--faint) 13%, transparent); }
     .hx-log li > a:hover .say { color: var(--body); }
-    .hx-log li:hover .hx-pv {
-      display: block; position: absolute; z-index: 5; right: 1.5rem; top: 100%; width: 16rem; pointer-events: none;
+    .hx-log li.open .hx-pv {
+      display: block; position: absolute; z-index: 5; right: 1.5rem; top: 100%; width: 16rem;
       opacity: 1; transform: rotate(1.6deg); transition: opacity .22s cubic-bezier(.16, 1, .3, 1), transform .32s cubic-bezier(.16, 1, .3, 1); }
-    @starting-style { .hx-log li:hover .hx-pv { opacity: 0; transform: rotate(0) translateY(10px); } }
-    .hx-log li:nth-last-child(-n+5) .hx-pv { top: auto; bottom: 100%; }
-    .hx-pv { border-radius: 6px; overflow: hidden; box-shadow: 0 18px 44px rgb(0 0 0 / .38); background: var(--well); }
-    .hx-pv img { display: block; width: 100%; height: auto; margin: 0; }
+    @starting-style { .hx-log li.open .hx-pv { opacity: 0; transform: rotate(0) translateY(10px); } }
+    .hx-log li .hx-pv.up { top: auto; bottom: 100%; }
+    .hx-pv.rich { width: 19rem; }
+    .hx-pv-box { border-radius: 6px; overflow: hidden; box-shadow: 0 18px 44px rgb(0 0 0 / .38); background: var(--pv-tint, var(--well)); }
+    .hx-pv-stage { position: relative; aspect-ratio: 11 / 9; }
+    .hx-pv.rich .hx-pv-stage { aspect-ratio: 16 / 10; }
+    .hx-pv-stage > img, .hx-pv-stage > video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+    .hx-pv-stage > video { opacity: 0; transition: opacity .25s ease-out; }
+    .hx-pv-stage > video.on { opacity: 1; }
+    .hx-pv-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / .18); }
+    .hx-pv-bar i { display: block; height: 100%; background: var(--gold-bg); transform: scaleX(0); transform-origin: left; transition: transform .25s linear; }
+    .hx-pv-icon, .hx-pv-still { position: absolute; display: block; margin: 0; box-shadow: 0 6px 16px rgb(0 0 0 / .4); }
+    .hx-pv-icon { left: -.8rem; top: -.8rem; width: 2.7rem; height: 2.7rem; border-radius: 24%; transform: rotate(-9deg); }
+    .hx-pv-still { right: -1.5rem; bottom: 1.4rem; width: 4.4rem; height: auto; border-radius: .55rem; transform: rotate(7deg); }
+    .hx-pv-still.wide { width: 7rem; border-radius: 4px; }
+    .hx-log li.open .hx-pv-icon { transition: transform .34s var(--pop) .08s, opacity .12s ease-out .08s; }
+    .hx-log li.open .hx-pv-still { transition: transform .38s var(--pop) .14s, opacity .14s ease-out .14s; }
+    @starting-style {
+      .hx-log li.open .hx-pv-icon { opacity: 0; transform: rotate(14deg) scale(.4); }
+      .hx-log li.open .hx-pv-still { opacity: 0; transform: rotate(0deg) translate(-1.4rem, .6rem); }
+    }
     .hx-pv-links { display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: .45rem .65rem; font-size: .8rem; line-height: 1.3; font-weight: 600; color: var(--gold-ink); background: var(--gold-bg); }
-    .hx-pv-links span { display: inline-flex; align-items: center; gap: .3rem; }
+    .hx-pv::before { content: ""; position: absolute; inset: -.7rem 0; }
+    .hx-pv-box { position: relative; }
+    .hx.hx.hx .hx-pv-links a { display: inline-flex; align-items: center; gap: .3rem; color: var(--gold-ink) !important; text-decoration-line: none !important; border-radius: 3px; }
+    .hx.hx.hx .hx-pv-links a:hover { text-decoration-line: underline !important; color: var(--gold-ink) !important; }
     .hx-pv-links .ico { width: .8em; height: .8em; fill: currentColor; flex-shrink: 0; }
     .hx-pv-links .prize { font-weight: 800; }
   }
 
   .buttons { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
   .buttons img { display: block; width: 88px; height: 31px; margin: 0; image-rendering: pixelated; }
-  .buttons .mine { margin-top: .9rem; width: 100%; font-size: .9rem; color: var(--soft); display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
-  .buttons .mine code { font-size: .8rem; background: color-mix(in srgb, var(--faint) 14%, transparent); padding: .1rem .35rem; border-radius: 3px; }
+  .buttons .mine { position: relative; margin-top: .55rem; width: 100%; padding: .65rem .8rem; font-size: .9rem; color: #cdd6f4; background: #1e1e2e; border: 1px solid #cba6f7; border-radius: 8px; display: flex; align-items: center; gap: .5rem .7rem; flex-wrap: wrap; }
+  .buttons .mine::before { content: ""; position: absolute; top: -6px; left: var(--caret, 44px); width: 10px; height: 10px; margin-left: -5px; background: #1e1e2e; border-left: 1px solid #cba6f7; border-top: 1px solid #cba6f7; transform: rotate(45deg); }
+  .buttons .mine svg { width: .95em; height: .95em; fill: #cba6f7; flex-shrink: 0; }
+  .buttons .mine b { font-weight: 600; color: #cba6f7; }
+  .buttons .mine code { font-size: .8rem; color: #a6e3a1; background: #313244; padding: .2rem .45rem; border-radius: 4px; overflow-wrap: anywhere; }
 
   /* nav variants: b = darker sidebar + bar over the right column, c = nav inside the sidebar */
   body:has(.hx-nav-b) > header, body:has(.hx-nav-c) > header, header:has(+ main .hx-nav-b), header:has(+ main .hx-nav-c) { display: none !important; }
@@ -171,7 +197,6 @@
   .hx-nav-b .hx-side > .hx-foot { margin-top: auto; }
   .hx-nav-b .hx-side > .hx-me { flex: 0 1 calc(22rem * 592 / 618); min-height: 7rem; aspect-ratio: 618 / 592; width: auto; max-width: 100%; align-self: center; overflow: hidden; border-radius: 6px; }
   .hx-nav-b .hx-me img { height: 100%; object-fit: cover; object-position: 60% 45%; }
-  .hx-nav-b .hx-me img.clear { object-position: 60% 45%; }
   body:has(.hx) > footer { display: none !important; }
   .hx-colophon { margin-top: 2.5rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; font-size: .85rem; color: var(--soft); }
   .hx-colophon code { font-size: .8rem; }
@@ -197,8 +222,9 @@
     transition: transform var(--t) var(--pop), background-color var(--t) ease-out, border-color var(--t) ease-out, color var(--t) ease-out, box-shadow var(--t) ease-out; }
   .hx .hx-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -14px rgb(0 0 0 / .45); }
   .hx .hx-card:active { transform: translateY(-1px) scale(.995); }
-  .hx .hx-card img.shot { transition: transform .3s var(--pop); }
-  .hx .hx-card:hover img.shot { transform: scale(1.05) rotate(-.6deg); }
+  .hx .hx-card > a { transition: transform .3s var(--pop), box-shadow .3s ease-out; }
+  .hx .hx-card:nth-child(odd):hover > a { transform: translateY(-5px) rotate(-2deg) scale(1.04); }
+  .hx .hx-card:hover > a { transform: translateY(-5px) rotate(2deg) scale(1.04); box-shadow: 0 8px 18px -8px rgb(0 0 0 / .5); }
   .hx .hx-card .pills a:hover, .hx .shields a:hover, .hx .buttons a:hover, .hx .hx-chips a:hover, .hx .hx-sub button:hover { transform: translateY(-2px); }
   .hx .hx-card .pills a:active, .hx .shields a:active, .hx .buttons a:active, .hx .hx-chips a:active, .hx .hx-sub button:active { transform: translateY(0) scale(.95); }
   .hx .hx-links a:hover { transform: translateY(-1px); }
@@ -209,16 +235,20 @@
   .hx.hx.hx.hx.hx .hx-log li > a::after { transition: transform var(--t) var(--pop), border-color var(--t) ease-out; }
   .hx.hx.hx.hx.hx .hx-log li > a:hover::after { transform: translateX(5px) rotate(45deg); }
   .hx .hx-log .won { transition: transform var(--t) var(--pop); }
-  .hx .hx-log li > a:hover .won { transform: scale(1.25) rotate(-10deg); }
+  .hx .hx-log li > a:hover .won:not(.lost) { transform: scale(1.25) rotate(-10deg); }
+  .hx .hx-log .lost .l, .hx .hx-log .lost .r { transition: transform var(--t) var(--pop); }
+  .hx .hx-log .lost .r { transition-delay: 40ms; }
+  .hx .hx-log li > a:hover .lost .l { transform: translate(-10px, 6px) rotate(-18deg); }
+  .hx .hx-log li > a:hover .lost .r { transform: translate(10px, -6px) rotate(15deg); }
   .hx .hx-heat i { transition: transform var(--t) var(--pop); }
   .hx .hx-heat i:hover { transform: scale(1.7); position: relative; z-index: 1; }
   .hx .hx-me img { transition: transform .3s var(--pop); }
-  .hx .hx-me:hover img { transform: rotate(-1.2deg) scale(1.02); }
-  .hx .hx-me img.clear { transition: opacity var(--t) ease-out, transform .3s var(--pop); }
+  .hx .hx-me:hover img, .hx .hx-me:hover canvas { transform: rotate(-1.2deg) scale(1.02); }
+  .hx .hx-me canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 6px; transition: transform .3s var(--pop); }
   @media (hover: hover) and (pointer: fine) {
-    .hx-log li:hover .hx-pv, .hx-place:hover .hx-map, .hx-place:focus-within .hx-map { transition: opacity var(--t) ease-out, transform .28s var(--pop); }
+    .hx-log li.open .hx-pv, .hx-place:hover .hx-map, .hx-place:focus-within .hx-map { transition: opacity var(--t) ease-out, transform .28s var(--pop); }
     @starting-style {
-      .hx-log li:hover .hx-pv, .hx-place:hover .hx-map, .hx-place:focus-within .hx-map { opacity: 0; transform: rotate(0deg) translateY(8px) scale(.94); }
+      .hx-log li.open .hx-pv, .hx-place:hover .hx-map, .hx-place:focus-within .hx-map { opacity: 0; transform: rotate(0deg) translateY(8px) scale(.94); }
     }
   }
 
@@ -269,7 +299,7 @@
   <aside class="hx-side">
     <div class="hx-id">
       <h1 class="no_anchor">Ahoy! I'm Mat,</h1>
-      <p class="tag">an aspiring engineer focused on open protocols, embedded systems, and rapid prototyping. <span class="hx-wins" role="img" aria-label="8 wins">8x<svg aria-hidden="true" focusable="false"><use href="/assets/icons/fa-sprite.svg?v=2#fa-solid-trophy"></use></svg></span></p>
+      <p class="tag">an aspiring engineer focused on open protocols, embedded systems, and rapid prototyping. <span class="hx-wins" role="img" aria-label="8 wins">8x<svg aria-hidden="true" focusable="false"><use href="#hx-cup"></use></svg></span></p>
       {%- if nav == "c" -%}
       <nav class="hx-chips" aria-label="Site">
         <a href="/projects">/projects</a><a href="/blog">/blog</a><a href="/now">/now</a><a href="/feed.xml">/subscribe</a>
@@ -283,14 +313,14 @@
       <p class="k">right <code class="mono">:now</code> i'm</p>
       <ul class="hx-now">
         <li>founding <span class="org"><img src="/assets/images/orgs/bugdex.png" alt="" width="20" height="20"><a href="https://bugdex.org">BugDex</a></span> to change security for the better</li>
-        <li>studying CS at <span class="org"><img src="/assets/images/orgs/psu.png" alt="" width="20" height="20"><span class="hx-place"><a href="https://www.psu.edu">Penn State University</a><span class="hx-map" aria-hidden="true"><img alt="" width="742" height="200" data-light-src="https://location.matmanna.dev/light?style=plain" data-lazy="1"></span></span></span></li>
+        <li>Honors CS at <span class="org"><img src="/assets/images/orgs/psu.png" alt="" width="20" height="20"><span class="hx-place"><a href="https://www.psu.edu">Penn State University</a><span class="hx-map" aria-hidden="true"><img alt="" width="742" height="200" data-light-src="https://location.matmanna.dev/light?style=plain" data-lazy="1"></span></span></span></li>
         <li>building AI for nonprofits at <span class="org"><img src="/assets/images/orgs/bloomerang.png" alt="" width="20" height="20"><a href="https://bloomerang.co">Bloomerang Labs</a></span></li>
         <li>keeping <span class="org"><img src="/assets/images/orgs/hackclub.png" alt="" width="20" height="20"><a href="https://hackclub.com">Hack Club</a></span>'s newsroom running</li>
         <li>infra, <span role="img" aria-label="money">💸</span>, and winning with <span class="org"><img src="/assets/images/orgs/builders.png" alt="" width="20" height="20"><a href="https://psu.builders">Builders Collective</a></span></li>
       </ul>
     </div>
 
-    <figure class="hx-me" tabindex="0"><img src="/assets/images/me-golden-gate-px.webp" alt="Mat smiling in front of the Golden Gate Bridge" width="618" height="592" loading="lazy"><img class="clear" data-src="/assets/images/me-golden-gate.webp" alt="" width="618" height="592" aria-hidden="true"></figure>
+    <figure class="hx-me"><img src="/assets/images/me-golden-gate-px.webp" alt="Mat in front of the Golden Gate Bridge, face pixelated" width="618" height="592" loading="lazy"></figure>
     <div class="hx-foot" id="contact">
       <div class="hx-sub">
         <p class="k">keep <code class="mono">:reading</code></p>
@@ -325,7 +355,7 @@
           {%- if e -%}
           {%- assign img = e.card_image | default: e.image -%}
           <article class="hx-card">
-            <a href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true">{%- if img -%}<img class="shot" src="{{ img | relative_url }}" alt="" width="440" height="360"{% if forloop.index > 2 %} loading="lazy"{% endif %}>{%- endif -%}</a>
+            <a href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true">{%- if img -%}<img class="shot" src="{{ img | relative_url }}" alt="" width="440" height="360"{% if forloop.index > 2 %} loading="lazy"{% endif %}>{%- endif -%}{%- if e.preview.video -%}<video data-src="{{ e.preview.video | relative_url }}" muted loop playsinline preload="none"></video>{%- endif -%}</a>
             <div class="txt">
               <h3 class="no_anchor"><a href="{{ e.url | relative_url }}">{{ e.title | strip }}</a></h3>
               <p class="say">{{ f.blurb | default: e.description }}</p>
@@ -347,6 +377,11 @@
       </div>
     </section>
 
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+      <symbol id="hx-cup" viewBox="0 0 64 64"><path d="M18 8H46V22a14 14 0 0 1-28 0Z"/><path d="M18 13H11V18A9 9 0 0 0 20 27M46 13H53V18A9 9 0 0 1 44 27" fill="none" stroke="currentColor" stroke-width="4"/><path d="M29 35h6v11h9v6h4v5H16v-5h4v-6h9z"/></symbol>
+      <clipPath id="hx-cup-l"><path d="M-8-8H34L30 7l4 7-4 7 4 7-4 7 4 7-4 7 4 7-4 16H-8Z"/></clipPath>
+      <clipPath id="hx-cup-r"><path d="M72-8H34L30 7l4 7-4 7 4 7-4 7 4 7-4 7 4 7-4 16H72Z"/></clipPath>
+    </defs></svg>
     <div class="hx-logs">
       <section class="hx-log" aria-labelledby="hx-proj">
         <h2 id="hx-proj" class="no_anchor">everything else i've <code class="mono">:built</code></h2>
@@ -359,14 +394,23 @@
                 <span class="when mono">{{ e.start_date | date: "%b %Y" | downcase }}</span>
                 {%- assign won = "" -%}
                 {%- for l in e.links -%}{%- if l.icon contains "trophy" -%}{%- capture won -%}{{ won }}{% if won != "" %}, {% endif %}{{ l.title | strip }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
-                {%- if won != "" -%}<span class="won"><svg aria-hidden="true" focusable="false"><use href="/assets/icons/fa-sprite.svg?v=2#fa-solid-trophy"></use></svg><span class="sr">won: {{ won }}</span></span>{%- else -%}<span></span>{%- endif -%}
+                {%- assign entered = "" -%}
+                {%- for l in e.links -%}{%- if l.icon contains "flag-checkered" -%}{%- assign entered = l.title | strip -%}{%- endif -%}{%- endfor -%}
+                {%- if won != "" -%}<span class="won"><svg aria-hidden="true" focusable="false"><use href="#hx-cup"></use></svg><span class="sr">won: {{ won }}</span></span>
+                {%- elsif entered != "" -%}<span class="won lost"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="l"><g clip-path="url(#hx-cup-l)"><use href="#hx-cup"></use></g></g><g class="r"><g clip-path="url(#hx-cup-r)"><use href="#hx-cup"></use></g></g></svg><span class="sr">entered, did not place: {{ entered }}</span></span>
+                {%- else -%}<span></span>{%- endif -%}
                 <b>{{ e.title | strip }}</b>
                 <span class="say">{{ e.description | strip }}</span>
               </a>
               {%- if img or e.links -%}
-              <div class="hx-pv" aria-hidden="true">
-                {%- if img -%}<img src="{{ img | relative_url }}" alt="" loading="lazy" width="440" height="360">{%- endif -%}
-                {%- if e.links -%}<div class="hx-pv-links">{%- for l in e.links -%}<span class="{% if l.icon contains 'trophy' %}prize{% endif %}">{% include icon.html name=l.icon class="ico" %}{{ l.title | strip }}</span>{%- endfor -%}</div>{%- endif -%}
+              {%- assign pv = e.preview -%}
+              <div class="hx-pv{% if pv %} rich{% endif %}" aria-hidden="true"{% if pv.tint %} style="--pv-tint: {{ pv.tint }}"{% endif %}>
+                <div class="hx-pv-box">
+                  {%- if img -%}<div class="hx-pv-stage"><img data-src="{{ pv.poster | default: img | relative_url }}" alt="" width="440" height="360">{%- if pv.video -%}<video data-src="{{ pv.video | relative_url }}" muted loop playsinline preload="none"></video><span class="hx-pv-bar"><i></i></span>{%- endif -%}</div>{%- endif -%}
+                  {%- if e.links -%}<div class="hx-pv-links">{%- for l in e.links -%}<a href="{{ l.url }}" tabindex="-1"{% if l.icon contains 'trophy' %} class="prize"{% endif %}>{% include icon.html name=l.icon class="ico" %}{{ l.title | strip }}</a>{%- endfor -%}</div>{%- endif -%}
+                </div>
+                {%- for st in pv.stills -%}<img class="hx-pv-still{% if st.shape == 'wide' %} wide{% endif %}" data-src="{{ st.src | relative_url }}" alt="">{%- endfor -%}
+                {%- if pv.icon -%}<img class="hx-pv-icon" data-src="{{ pv.icon | relative_url }}" alt="">{%- endif -%}
               </div>
               {%- endif -%}
             </li>
@@ -397,7 +441,8 @@
       {%- for b in site.data.buttons -%}
         <a href="{{ b.url }}"><img src="{{ b.image }}" alt="{{ b.alt }}" width="88" height="31" loading="lazy"></a>
       {%- endfor -%}
-      <p class="mine"><a href="https://matmanna.dev"><img src="/assets/badge.png" alt="mat!" width="88" height="31" loading="lazy"></a> add my button: <code>&lt;a href="https://matmanna.dev"&gt;&lt;img src="https://matmanna.dev/assets/badge.png"&gt;&lt;/a&gt;</code></p>
+      <a class="me" href="https://matmanna.dev"><img src="/assets/badge.png" alt="mat!" width="88" height="31" loading="lazy"></a>
+      <p class="mine"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5 14 8h-4v6.5H6V8H2z"/></svg><b>that one is mine.</b> add it to your site: <code>&lt;a href="https://matmanna.dev"&gt;&lt;img src="https://matmanna.dev/assets/badge.png"&gt;&lt;/a&gt;</code></p>
     </div>
     <footer class="hx-colophon">
       <span>runs on <a href="/projects/doctored.html">doctored</a>, my jekyll theme · <a href="/feed.xml">rss</a></span>
@@ -445,14 +490,113 @@
     }
     var tg = document.querySelector('.hx #theme-toggle');
     if (tg) tg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg.click(); } });
-    var me = document.querySelector('.hx-me');
-    if (me) {
-      var reveal = function () { var c = me.querySelector('img.clear'); if (c && !c.src) c.src = c.dataset.src; };
-      me.addEventListener('pointerenter', reveal, { once: true });
-      me.addEventListener('focus', reveal, { once: true });
-    }
+    var mine = document.querySelector('.buttons .mine'), own = document.querySelector('.buttons .me');
+    function caret() { if (mine && own) mine.style.setProperty('--caret', (own.offsetLeft - mine.offsetLeft + own.offsetWidth / 2) + 'px'); }
+    caret();
+    window.addEventListener('resize', caret);
     sync();
     if (window.MutationObserver) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var me = document.querySelector('.hx-me');
+    if (me && !still) {
+      var pic = me.querySelector('img'), cv = document.createElement('canvas'), tones = null, tick;
+      cv.setAttribute('aria-hidden', 'true');
+      me.append(cv);
+      var C = 6, R = 8, B = 13, X = 454, Y = 240;
+      var scramble = function () {
+        var w = me.clientWidth, h = me.clientHeight, g = cv.getContext('2d');
+        var at = getComputedStyle(pic).objectPosition.split(' ').map(parseFloat), k = Math.max(w / 618, h / 592);
+        var ox = (w - 618 * k) * (at[0] || 0) / 100, oy = (h - 592 * k) * (at[1] || 0) / 100;
+        cv.width = w; cv.height = h;
+        var a = Math.floor(Math.random() * C * R), b = a + (Math.random() < .5 ? 1 : C), t = tones[a];
+        if (t && tones[b] && (b - a === C ? a >= 2 * C : b % C)) { tones[a] = tones[b]; tones[b] = t; }
+        for (var i = 0; i < C * R; i++) { if (!tones[i]) continue; g.fillStyle = tones[i]; g.fillRect(Math.floor(ox + (X + (i % C) * B) * k), Math.floor(oy + (Y + Math.floor(i / C) * B) * k), Math.ceil(B * k) + 1, Math.ceil(B * k) + 1); }
+      };
+      me.addEventListener('pointerenter', function () {
+        if (!tones) {
+          var c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+          c.width = 618; c.height = 592;
+          g.drawImage(pic, 0, 0, 618, 592);
+          tones = [];
+          for (var i = 0; i < C * R; i++) {
+            if (Math.pow((i % C + .5 - 3) / 3.3, 2) + Math.pow((Math.floor(i / C) + .5 - 4) / 4.3, 2) > 1) { tones.push(null); continue; }
+            var d = g.getImageData(X + (i % C) * B + 6, Y + Math.floor(i / C) * B + 6, 1, 1).data;
+            tones.push('rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')');
+          }
+        }
+        clearInterval(tick);
+        tick = setInterval(scramble, 150);
+      });
+      me.addEventListener('pointerleave', function () { clearInterval(tick); tones = null; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); });
+    }
+    function media(scope) {
+      var v = scope.querySelector('video'), bar = scope.querySelector('.hx-pv-bar i'), live = false;
+      if (v && still) { v.remove(); v = null; }
+      if (v) {
+        v.addEventListener('playing', function () { if (live) v.classList.add('on'); });
+        v.addEventListener('timeupdate', function () { if (bar && v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')'; });
+      }
+      return {
+        start: function () {
+          live = true;
+          scope.querySelectorAll('[data-src]').forEach(function (m) { m.src = m.dataset.src; m.removeAttribute('data-src'); });
+          if (!v) return;
+          v.currentTime = 0;
+          var p = v.play();
+          if (p) p.catch(function () {});
+        },
+        stop: function () { live = false; if (v) { v.pause(); v.classList.remove('on'); } }
+      };
+    }
+    document.querySelectorAll('.hx-card').forEach(function (card) {
+      var m = media(card);
+      card.addEventListener('pointerenter', m.start);
+      card.addEventListener('pointerleave', m.stop);
+    });
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var shown = null, next = null, far = Infinity, out = false, pend, shut;
+      function hide() { if (!shown) return; shown.li.classList.remove('open'); shown.m.stop(); shown = null; }
+      function show(row) {
+        if (shown === row) return;
+        hide();
+        shown = row; far = Infinity;
+        row.li.classList.add('open');
+        var r = row.li.getBoundingClientRect(), need = row.pv.offsetHeight + 16, box = row.li.parentNode, top = 0;
+        while (box && box !== document.documentElement) {
+          if (/(auto|scroll)/.test(getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight) { top = Math.max(0, box.getBoundingClientRect().top); break; }
+          box = box.parentNode;
+        }
+        var below = window.innerHeight - r.bottom, above = r.top - top;
+        row.pv.classList.toggle('up', below < need && above > below);
+        row.m.start();
+      }
+      function swap() { if (next) show(next); next = null; }
+      /* a pointer closing in on the open popover keeps it open while it crosses other rows or the gap beside the list */
+      document.addEventListener('pointermove', function (e) {
+        if (!shown) return;
+        var b = shown.pv.getBoundingClientRect();
+        var dx = Math.max(b.left - e.clientX, 0, e.clientX - b.right), dy = Math.max(b.top - e.clientY, 0, e.clientY - b.bottom), d = Math.hypot(dx, dy);
+        if (d < far - .5) {
+          if (next) { clearTimeout(pend); pend = setTimeout(swap, 180); }
+          if (out) { clearTimeout(shut); shut = setTimeout(hide, 180); }
+        }
+        far = d;
+      });
+      document.querySelectorAll('.hx-log ol').forEach(function (list) {
+        list.addEventListener('pointerleave', function () { clearTimeout(pend); next = null; out = true; shut = setTimeout(hide, 160); });
+        list.addEventListener('pointerenter', function () { out = false; clearTimeout(shut); });
+        list.querySelectorAll('li').forEach(function (li) {
+          var pv = li.querySelector('.hx-pv');
+          if (!pv) return;
+          var row = { li: li, pv: pv, m: media(pv) };
+          li.addEventListener('pointerenter', function () {
+            clearTimeout(pend); clearTimeout(shut);
+            if (shown === row) { next = null; return; }
+            if (shown) { next = row; pend = setTimeout(swap, 110); } else show(row);
+          });
+        });
+      });
+    }
     var band = document.querySelector('.hx-heat');
     function heat() {
       if (!band) return;
@@ -471,12 +615,32 @@
           cells.push('rgb(' + px[i] + ',' + px[i + 1] + ',' + px[i + 2] + ')');
         }
         var frag = document.createDocumentFragment();
-        cells.forEach(function (bg) { var b = document.createElement('i'); b.style.background = bg; frag.append(b); });
+        var end = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+        end.setHours(12, 0, 0, 0);
+        cells.forEach(function (bg, k) {
+          var b = document.createElement('i'), day = new Date(end.getTime() - (cells.length - 1 - k) * 864e5);
+          b.style.background = bg;
+          b.title = day.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+          b.dataset.day = day.getFullYear() + '-' + String(day.getMonth() + 101).slice(1) + '-' + String(day.getDate() + 100).slice(1);
+          if (Math.random() < .09) { b.className = 'tw'; b.style.setProperty('--s', (4 + Math.random() * 4).toFixed(1) + 's'); b.style.setProperty('--d', (-Math.random() * 8).toFixed(1) + 's'); }
+          frag.append(b);
+        });
         band.replaceChildren(frag);
       };
       img.src = 'https://heatmap.matmanna.dev/' + (root.classList.contains('dark') ? 'dark' : 'light') + '?v=1781229188';
     }
     heat();
+    if (band) band.addEventListener('click', function (e) {
+      var day = e.target.dataset && e.target.dataset.day;
+      if (!day) return;
+      e.preventDefault();
+      var tab = window.open('', '_blank'), fallback = 'https://github.com/matmanna?tab=overview&from=' + day + '&to=' + day;
+      function go(url) { if (tab) { tab.opener = null; tab.location = url; } else location.href = url; }
+      fetch('https://api.github.com/search/commits?per_page=100&q=author:matmanna+author-date:' + day)
+        .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+        .then(function (d) { var c = d.items || []; go(c.length ? c[Math.floor(Math.random() * c.length)].html_url : fallback); })
+        .catch(function () { go(fallback); });
+    });
     if (window.MutationObserver) new MutationObserver(heat).observe(root, { attributes: true, attributeFilter: ['class'] });
     document.querySelectorAll('.hx-place').forEach(function (wrap) {
       var img = wrap.querySelector('img');

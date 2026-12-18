@@ -17,4 +17,8 @@ tags:
   - Bun
   - OIDC
   - Octokit
+preview:
+  tint: "#000000"
+  icon: /assets/previews/draw-dino-icon.webp
+  video: /assets/previews/draw-dino.mp4
 ---

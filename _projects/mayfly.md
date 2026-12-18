@@ -33,6 +33,13 @@ skills:
     icon: fa-solid fa-microchip
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  icon: /assets/previews/mayfly-icon.svg
+  video: /assets/previews/mayfly.mp4
+  poster: /assets/previews/mayfly-poster.webp
+  stills:
+    - src: /assets/previews/mayfly-phone.webp
+      shape: phone
 ---
 
 When a building collapses, the first hour is spent finding out what's inside. Rescue teams usually fly one expensive indoor drone, room by room, with one pilot. Mayfly sends a swarm of cheap drones instead: each takes a different part of the building, flies without a pilot, and a central GPU computer merges what they all see into one live 3D map.

@@ -31,6 +31,10 @@ skills:
     icon: fa-solid fa-code
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  tint: "#FAF9F7"
+  icon: /assets/previews/callcoach-icon.svg
+  video: /assets/previews/callcoach.mp4
 ---
 
 CallCoach helps volunteer calling teams plan their calls, prepare each caller with a short donor brief, and make sure every follow-up has an owner. It's built for groups where callers and leadership rotate, like student fundraising committees, congregations, and small nonprofits, so donor context doesn't disappear when people do.

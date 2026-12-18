@@ -23,6 +23,9 @@ skills:
     icon: fa-brands fa-python
   - name: Device Integration
     icon: fa-solid fa-microchip
+preview:
+  tint: "#0D1017"
+  video: /assets/previews/ltamp-py.mp4
 ---
 
 LtAmp.py provides an interface for amplifier control workflows and was actively released on PyPI in mid-2025.
