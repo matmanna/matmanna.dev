@@ -178,9 +178,9 @@
   .buttons .mine::before { content: ""; position: absolute; top: -6px; left: var(--caret, 44px); width: 10px; height: 10px; margin-left: -5px; background: var(--well); border-left: 1px solid var(--chip-edge); border-top: 1px solid var(--chip-edge); transform: rotate(45deg); }
   .buttons .mine code { font-size: .8rem; color: var(--ink); background: var(--ground); padding: .2rem .45rem; border-radius: 4px; overflow-wrap: anywhere; }
 
-  /* nav variants: b = darker sidebar + bar over the right column, c = nav inside the sidebar */
-  .hx-nav-b, .hx-nav-c { --panel: #e7e5e4; --bar: #d6d3d1; --stripe: #78716c; }
-  .dark .hx-nav-b, .dark .hx-nav-c { --panel: #0c0a09; --bar: #0c0a09; --stripe: #57534e; }
+  /* nav variant b: darker sidebar, bar over the right column */
+  .hx-nav-b { --panel: #e7e5e4; --bar: #d6d3d1; --stripe: #78716c; }
+  .dark .hx-nav-b { --panel: #0c0a09; --bar: #0c0a09; --stripe: #57534e; }
   .hx-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.3rem; font-weight: 700; color: var(--ink); }
   .hx.hx .hx-links a { text-decoration-color: transparent !important; }
   .hx.hx .hx-links a:hover { text-decoration-color: currentColor !important; }
@@ -209,14 +209,6 @@
 
   main:has(.hx-nav-b) { margin-top: 0 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
   .hx.hx-nav-b { margin-top: 0 !important; }
-  .hx-nav-c { border-top: 0; }
-  main:has(.hx-nav-c) { border-top: 6px solid var(--stripe, #78716c); padding-top: 1rem; margin-top: 0 !important; }
-  .hx-nav-c .hx-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
-  .hx-nav-c .hx-chips a, .hx-nav-c .hx-chips .hx-toggle { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .5rem; border-radius: 4px; font-size: .9rem; font-weight: 700; color: var(--ink) !important; background: var(--panel); transition: background-color .15s, transform .2s cubic-bezier(.16, 1, .3, 1); }
-  .hx-nav-c .hx-chips a:hover { background: var(--rule); transform: translateY(-1px); }
-  .hx-nav-c .hx-chips a.loud { color: var(--ground) !important; background: var(--ink); }
-  .hx-nav-c .hx-chips a.loud:hover { background: var(--body); }
-  .hx-nav-c .hx-chips svg { width: .85em; height: .85em; }
 
   /* motion: one vocabulary. lift on hover, press on click, every hover uses the same overshoot curve and timing */
   .hx .hx-card, .hx .hx-card .pills a, .hx .shields a, .hx .buttons a, .hx .hx-sub button, .hx .hx-chips a, .hx .hx-links a, .hx .hx-toggle {

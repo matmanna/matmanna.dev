@@ -457,3 +457,14 @@ ensureUtf8Meta();
 
 // Merge classes that appear together into short combo classes (cached in .cache/)
 require('./combine-classes').run({ siteDir: '_site' });
+
+// Weight budget and dead-selector check. Warn-only until the compressor rewrite
+// (#32) lands; set SITE_CHECK_STRICT=1 to fail the build.
+{
+  const { spawnSync } = require('child_process');
+  const r = spawnSync(process.execPath, [require('path').join(__dirname, 'check-site.mjs'), '_site'], {
+    stdio: 'inherit',
+    env: { ...process.env, SITE_CHECK_WARN_ONLY: process.env.SITE_CHECK_STRICT ? '' : '1' },
+  });
+  if (r.status) process.exit(r.status);
+}
