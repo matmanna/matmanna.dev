@@ -3,7 +3,7 @@ layout: project
 title: openmotion
 description: A desktop app for making short vertical videos together with Claude, from script and voiceover to timeline edits.
 image: /assets/images/projects/openmotion.webp
-card_image: /assets/images/projects/cards/openmotion-card.webp
+card_image: /assets/images/projects/cards/openmotion-card.avif
 start_date: 2026-10-31
 activity_status: active
 tags:

@@ -36,6 +36,7 @@
             }
         }
         applyTheme();
+        document.documentElement.classList.add('js');
     </script>
     {%- assign palette = site.color | default: 'stone' -%}
     {% include palette_styles.html palette=palette %}
@@ -71,7 +72,7 @@
             height: 1rem;
         }
     </style>
-    <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" type="image/x-icon">
+    <link rel="icon" href="{{ '/assets/images/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
         {% if site.analytics %}
 {% include analytics.html %}
         {% endif %}

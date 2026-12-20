@@ -3,7 +3,7 @@ layout: project
 title: Builders Collective Website
 description: The website for Builders Collective, Penn State's community of student builders, and its c0mpiled hackathons.
 image: /assets/images/projects/builders.webp
-card_image: /assets/images/projects/cards/builders-card.webp
+card_image: /assets/images/projects/cards/builders-card.avif
 start_date: 2026-03-07
 activity_status: production
 org: [ "penn state", "builders collective" ]

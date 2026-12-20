@@ -21,11 +21,13 @@ const JSON_OUT = args.includes('--json');
 const BUDGET_KB = Number(process.env.WEIGHT_BUDGET_KB || 100);
 // requests to other hosts can't be measured at build time; count them at a fixed size
 const EXTERNAL_KB = 3;
+// Cloudflare compresses on the fly at about brotli level 4 (measured against a live response)
+const BROTLI_Q = 4;
 
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.svg', '.json', '.xml', '.txt', '.ico', '.webmanifest']);
 
 function br(buf) {
-  return zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+  return zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: BROTLI_Q } }).length;
 }
 
 function wireSize(file) {
@@ -55,10 +57,11 @@ function initialRequests(htmlFile) {
   const urls = [];
   const add = (u, kind) => u && urls.push({ url: u.trim(), kind });
 
-  for (const el of findAll((e) => e.type === 'tag', doc.children)) {
+  const inNoscript = (e) => { for (let p = e.parent; p; p = p.parent) if (p.name === 'noscript') return true; return false; };
+  for (const el of findAll((e) => e.type === 'tag' && !inNoscript(e), doc.children)) {
     const a = el.attribs || {};
-    // loading=lazy images above the fold still load, and the fold is unknown here, so only data-src (hover or scroll-triggered) counts as deferred
-    const lazy = 'data-src' in a;
+    // loading=lazy images above the fold still load, and the fold is unknown here, so only data-src (hover) and data-near (scroll) count as deferred
+    const lazy = 'data-src' in a || 'data-near' in a;
     switch (el.name) {
       case 'link': {
         const rel = (a.rel || '').toLowerCase();

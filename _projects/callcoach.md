@@ -3,7 +3,7 @@ layout: project
 title: CallCoach
 description: Call prep and follow-through for volunteer fundraising teams, with a person approving every step.
 image: /assets/images/projects/callcoach.webp
-card_image: /assets/images/projects/cards/callcoach-card.webp
+card_image: /assets/images/projects/cards/callcoach-card.avif
 start_date: 2026-10-11
 end_date: 2026-10-11
 activity_status: completed

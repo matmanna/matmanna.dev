@@ -3,7 +3,7 @@ layout: project
 title: Mayfly
 description: An autonomous drone swarm for indoor search and rescue that maps a building in parallel and locates victims.
 image: /assets/images/projects/mayfly.webp
-card_image: /assets/images/projects/cards/mayfly-card.webp
+card_image: /assets/images/projects/cards/mayfly-card.avif
 start_date: 2026-10-23
 end_date: 2026-10-25
 activity_status: completed

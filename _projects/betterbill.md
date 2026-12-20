@@ -3,7 +3,7 @@ layout: project
 title: BetterBill
 description: Snap your hospital bill and BetterBill finds the charges worth questioning, shows the proof, and makes the call once you say yes.
 image: /assets/images/projects/betterbill.webp
-card_image: /assets/images/projects/cards/betterbill-card.webp
+card_image: /assets/images/projects/cards/betterbill-card.avif
 start_date: 2026-10-17
 end_date: 2026-10-18
 activity_status: completed
