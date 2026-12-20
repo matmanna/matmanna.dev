@@ -447,13 +447,12 @@ if (MINIFY && !SKIP.has('cssmin')) require('./minify-css').run({ siteDir: '_site
 require('./inline-icons').run({ siteDir: '_site' });
 require('./hash-assets').run({ siteDir: '_site' });
 
-// Weight budget and dead-selector check. Warn-only until the compressor rewrite
-// (#32) lands; set SITE_CHECK_STRICT=1 to fail the build.
+// Weight budget: fails the build when the homepage loads more than 100 KB
+// before interaction. SITE_CHECK_WARN_ONLY=1 reports without failing.
 if (MINIFY) {
   const { spawnSync } = require('child_process');
   const r = spawnSync(process.execPath, [require('path').join(__dirname, 'check-site.mjs'), '_site'], {
     stdio: 'inherit',
-    env: { ...process.env, SITE_CHECK_WARN_ONLY: process.env.SITE_CHECK_STRICT ? '' : '1' },
   });
   if (r.status) process.exit(r.status);
 }
