@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: hx
 title: Now
 description: What I'm working on right now
 permalink: /now/

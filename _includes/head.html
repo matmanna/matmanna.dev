@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
         function applyTheme(newTheme, triggeredByDropdown = false) {
-            const isMocha = localStorage.theme == 'mocha';
-            const isInvert = localStorage.theme == 'invert';
-            const isDarkMode = isMocha || (isInvert && window.matchMedia('(prefers-color-scheme: dark)').matches) || newTheme === 'dark' || (localStorage.theme == 'dark' && !(newTheme === 'light')) || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            const th = localStorage.theme || 'mocha';
+            const isMocha = th == 'mocha';
+            const isInvert = th == 'invert';
+            const isDarkMode = isMocha || (isInvert && window.matchMedia('(prefers-color-scheme: dark)').matches) || newTheme === 'dark' || (th == 'dark' && !(newTheme === 'light')) || (th == 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
             document.documentElement.classList.toggle('dark', isDarkMode);
             document.documentElement.classList.toggle('mocha', isMocha);
             document.documentElement.classList.toggle('inverted', isInvert);
@@ -17,13 +18,13 @@
 
             if (toggle) {
                 toggle.innerHTML =
-                    localStorage.theme == "invert"
+                    th == "invert"
                         ? '<svg class="icon-fa w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>'
-                        : localStorage.theme == "mocha"
+                        : th == "mocha"
                         ? '<svg class="icon-fa w-4 h-4 inline-block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 2.5 8.6 7a11.5 11.5 0 0 1 6.8 0L20 2.5l.9 8.2A8.6 8.6 0 0 1 22 15c0 4.4-4.5 7.5-10 7.5S2 19.4 2 15c0-1.6.4-3 1.1-4.3z"/><circle cx="8.4" cy="14" r="1.4" fill="var(--hx-cat-eye, #1e1e2e)"/><circle cx="15.6" cy="14" r="1.4" fill="var(--hx-cat-eye, #1e1e2e)"/><path d="M10.8 17.1h2.4L12 18.4z" fill="var(--hx-cat-eye, #1e1e2e)"/></svg>'
-                        : localStorage.theme == "dark"
+                        : th == "dark"
                         ? '{% capture t %}{% include icon.html name="fa-moon" class="w-4 h-4 inline-block" %}{% endcapture %}{{ t | strip_newlines }}'
-                        : !localStorage.theme
+                        : th == "system"
                         ? '{% capture t %}{% include icon.html name="fa-laptop" class="w-4 h-4 inline-block" %}{% endcapture %}{{ t | strip_newlines }}'
                         : '{% capture t %}{% include icon.html name="fa-sun" class="w-4 h-4 inline-block" %}{% endcapture %}{{ t | strip_newlines }}';
             }
@@ -31,7 +32,7 @@
                 if (!triggeredByDropdown) {
                     dropdown.dataset.changed = new Date().toISOString();
                 }
-                dropdown.value = localStorage.theme || "system";
+                dropdown.value = th;
             }
         }
         applyTheme();
