@@ -220,4 +220,15 @@
     });
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t && /^#(subscribe|contact)$/.test(location.hash)) setTimeout(function () { go(t); }, 300); }
   })();
+  (function () {
+    /* images marked data-near load shortly before they scroll into view */
+    var imgs = document.querySelectorAll('img[data-near]');
+    if (!imgs.length) return;
+    function show(img) { img.src = img.getAttribute('data-near'); img.removeAttribute('data-near'); }
+    if (!('IntersectionObserver' in window)) { imgs.forEach(show); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '300px 0px' });
+    imgs.forEach(function (img) { io.observe(img); });
+  })();
 </script>

@@ -26,7 +26,7 @@
       {% include hx/now-list.html %}
     </div>
 
-    <figure class="hx-me"><img src="/assets/images/me-golden-gate-px.webp" alt="Mat in front of the Golden Gate Bridge, face pixelated" width="618" height="592" loading="lazy"></figure>
+    <figure class="hx-me"><img src="/assets/images/me-golden-gate-px.avif" alt="Mat in front of the Golden Gate Bridge, face pixelated" width="420" height="402" loading="lazy"></figure>
     <div class="hx-foot">
       {% include hx/subscribe.html %}
       {% include hx/elsewhere.html %}
@@ -125,9 +125,9 @@
 
     <div class="buttons">
       {%- for b in site.data.buttons -%}
-        <a href="{{ b.url }}"><img src="{{ b.image }}" alt="{{ b.alt }}" width="88" height="31" loading="lazy"></a>
+        <a href="{{ b.url }}"><img data-near="{{ b.image }}" alt="{{ b.alt }}" width="88" height="31"><noscript><img src="{{ b.image }}" alt="{{ b.alt }}" width="88" height="31"></noscript></a>
       {%- endfor -%}
-      <a class="me" href="https://matmanna.dev"><img src="/assets/badge.png" alt="mat!" width="88" height="31" loading="lazy"></a>
+      <a class="me" href="https://matmanna.dev"><img data-near="/assets/badge.png" alt="mat!" width="88" height="31"><noscript><img src="/assets/badge.png" alt="mat!" width="88" height="31"></noscript></a>
       <span class="brk" aria-hidden="true"></span><p class="mine">add mine to your site: <code>&lt;a href="https://matmanna.dev"&gt;&lt;img src="https://matmanna.dev/assets/badge.png"&gt;&lt;/a&gt;</code></p>
     </div>
     <footer class="hx-colophon">
