@@ -6,6 +6,10 @@ image: /assets/images/projects/dactyl.webp
 card_image: /assets/images/projects/cards/dactyl-card.webp
 start_date: 2026-12-17
 activity_status: active
+links:
+  - title: dactyl.matmanna.dev
+    url: https://dactyl.matmanna.dev/
+    icon: fa-solid fa-up-right-from-square
 tags:
   - Terminals
   - Agentic Tooling
