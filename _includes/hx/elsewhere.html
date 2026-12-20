@@ -2,7 +2,7 @@
   <p class="k">find me <code class="mono">:elsewhere</code></p>
   <div class="shields">
     {%- for b in site.data.home.badges -%}
-      {%- capture im -%}<img src="/assets/images/badges/social/{{ b.src }}-badge.svg" alt="{{ b.alt }}" width="{{ b.w }}" height="20" loading="lazy">{%- endcapture -%}
+      {%- capture im -%}<img src="/assets/images/badges/social.svg#{{ b.src }}" alt="{{ b.alt }}" width="{{ b.w }}" height="20" loading="lazy">{%- endcapture -%}
       {%- if b.href -%}<a href="{{ b.href }}" rel="nofollow">{{ im }}</a>{%- else -%}<span title="{{ b.alt }}">{{ im }}</span>{%- endif -%}
     {%- endfor -%}
   </div>
