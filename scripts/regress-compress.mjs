@@ -92,7 +92,7 @@ const PRELUDE = (theme) => `
   })();
 `;
 
-const NORM_SRC = String.raw`const norm = (k, v) => { v = v.replace(/(-?\d+\.\d+)/g, (n) => String(Math.round(parseFloat(n) * 100) / 100)).replace(/\bto right\b/g, '90deg').replace(/\bto left\b/g, '270deg').replace(/\bto bottom\b/g, '180deg').replace(/\bto top\b/g, '0deg'); if (/^(background|mask|-webkit-mask)-position/.test(k)) v = v.replace(/(^|[\s,])0%(?=[\s,]|$)/g, (m, a) => a + '0px'); return v; };`;
+const NORM_SRC = String.raw`const norm = (k, v) => { v = v.replace(/(-?\d+\.\d+)/g, (n) => String(Math.round(parseFloat(n) * 100) / 100)).replace(/\bto right\b/g, '90deg').replace(/\bto left\b/g, '270deg').replace(/\bto bottom\b/g, '180deg').replace(/\bto top\b/g, '0deg'); if (/^((background|mask|-webkit-mask)-position|transform-origin|perspective-origin)/.test(k)) v = v.replace(/(^|[\s,])0%(?=[\s,]|$)/g, (m, a) => a + '0px'); return v; };`;
 
 // collected inside the page: one entry per element, in document order
 const COLLECT = `(() => {
