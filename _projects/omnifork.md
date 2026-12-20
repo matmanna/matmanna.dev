@@ -3,7 +3,7 @@ layout: project
 title: Omnifork
 description:  A social-coding workbench for people and projects spread across GitHub, GitLab, Tangled, Codeberg and more.
 image: /assets/images/projects/omnifork.webp
-card_image: /assets/images/projects/cards/omnifork-card.webp
+card_image: /assets/images/projects/cards/omnifork-card.avif
 start_date: 2026-10-30
 activity_status: active
 links:

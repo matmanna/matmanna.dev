@@ -3,7 +3,7 @@ layout: project
 title: Pointmaxx
 description: The right card at every checkout, picked on your device without card numbers or purchase history.
 image: /assets/images/projects/pointmaxx.webp
-card_image: /assets/images/projects/cards/pointmaxx-card.webp
+card_image: /assets/images/projects/cards/pointmaxx-card.avif
 start_date: 2026-10-22
 end_date: 2026-10-22
 activity_status: completed

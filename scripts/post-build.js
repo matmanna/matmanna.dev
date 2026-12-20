@@ -459,6 +459,7 @@ ensureUtf8Meta();
 require('./combine-classes').run({ siteDir: '_site' });
 
 require('./inline-icons').run({ siteDir: '_site' });
+require('./hash-assets').run({ siteDir: '_site' });
 
 // Weight budget and dead-selector check. Warn-only until the compressor rewrite
 // (#32) lands; set SITE_CHECK_STRICT=1 to fail the build.

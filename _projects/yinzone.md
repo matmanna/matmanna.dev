@@ -3,7 +3,7 @@ layout: project
 title: Yinzone
 description: Operating System powering the burgh's affordable housing build chain for developers and zoning regulators.
 image: /assets/images/projects/yinzone.webp
-card_image: /assets/images/projects/cards/yinzone-card.webp
+card_image: /assets/images/projects/cards/yinzone-card.avif
 start_date: 2026-09-26
 end_date: 2026-09-27
 activity_status: production

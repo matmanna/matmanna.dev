@@ -21,11 +21,13 @@ const JSON_OUT = args.includes('--json');
 const BUDGET_KB = Number(process.env.WEIGHT_BUDGET_KB || 100);
 // requests to other hosts can't be measured at build time; count them at a fixed size
 const EXTERNAL_KB = 3;
+// Cloudflare compresses on the fly at about brotli level 4 (measured against a live response)
+const BROTLI_Q = 4;
 
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.svg', '.json', '.xml', '.txt', '.ico', '.webmanifest']);
 
 function br(buf) {
-  return zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+  return zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: BROTLI_Q } }).length;
 }
 
 function wireSize(file) {

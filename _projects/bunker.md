@@ -3,7 +3,7 @@ layout: project
 title: The Bunker
 description: The members' hub for Builders Collective at Penn State, where the club runs events, check-ins, judging, funding and hackathon recaps.
 image: /assets/images/projects/bunker.webp
-card_image: /assets/images/projects/cards/bunker-card.webp
+card_image: /assets/images/projects/cards/bunker-card.avif
 start_date: 2026-09-08
 activity_status: active
 org: [ "penn state", "builders collective" ]
