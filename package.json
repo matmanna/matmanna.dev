@@ -29,6 +29,7 @@
     "autoprefixer": "^10.5.0",
     "css-select": "^5.2.2",
     "domutils": "^3.2.2",
+    "esbuild": "^0.25.12",
     "htmlparser2": "^9.1.0",
     "postcss": "^8.5.13",
     "postcss-selector-parser": "^6.1.2",

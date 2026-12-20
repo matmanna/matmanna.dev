@@ -91,51 +91,26 @@ function stripPalette(html) {
   return html;
 }
 
+// Whitespace-only minification through esbuild. It keeps string and regex
+// literals intact (a hand-rolled collapse used to strip the spaces in
+// '(hover: hover) and (pointer: fine)', which silently disabled the project
+// popovers) and renames nothing, so globals shared between scripts survive.
+const esbuild = require('esbuild');
 function minifyInlineScripts(html) {
-  // Minify inline script blocks (strip comments and excess whitespace)
-  return html.replace(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi, (match, content) => {
-    if (content.length < 50) return match; // Skip tiny scripts
-    // Strip comments only when they occur outside JavaScript strings. A regex
-    // for // would also match the protocol in URLs such as https://example.com.
-    let withoutComments = '';
-    let quote = null;
-    let escaped = false;
-
-    for (let i = 0; i < content.length; i++) {
-      const char = content[i];
-      const next = content[i + 1];
-
-      if (quote) {
-        withoutComments += char;
-        if (escaped) {
-          escaped = false;
-        } else if (char === '\\') {
-          escaped = true;
-        } else if (char === quote) {
-          quote = null;
-        }
-        continue;
-      }
-
-      if (char === '"' || char === "'" || char === '`') {
-        quote = char;
-        withoutComments += char;
-      } else if (char === '/' && next === '*') {
-        const end = content.indexOf('*/', i + 2);
-        i = end === -1 ? content.length : end + 1;
-      } else if (char === '/' && next === '/') {
-        const end = content.indexOf('\n', i + 2);
-        i = end === -1 ? content.length : end - 1;
-      } else {
-        withoutComments += char;
-      }
+  return html.replace(/(<script\b([^>]*)>)([\s\S]*?)(<\/script>)/gi, (match, open, attrs, content, close) => {
+    if (/\bsrc=/i.test(attrs) || content.trim().length < 50) return match;
+    const type = (attrs.match(/\btype=["']?([^"'\s>]+)/i) || [])[1];
+    if (type && /json/i.test(type)) {
+      try { return open + JSON.stringify(JSON.parse(content)) + close; } catch { return match; }
     }
-
-    const minified = withoutComments
-      .replace(/\s+/g, ' ') // collapse whitespace
-      .replace(/\s*([{}();,])\s*/g, '$1') // remove space around punctuation
-      .trim();
-    return match.replace(content, minified);
+    if (type && !/^(text|application)\/(java|ecma)script$|^module$/i.test(type)) return match;
+    try {
+      const out = esbuild.transformSync(content, { loader: 'js', minifyWhitespace: true, format: type === 'module' ? 'esm' : undefined, legalComments: 'none' }).code.trim();
+      return open + out + close;
+    } catch (e) {
+      console.warn('post-build: left an inline script unminified: ' + e.message.split('\n')[0]);
+      return match;
+    }
   });
 }
 
@@ -249,8 +224,11 @@ function processFile(filePath) {
     (block.match(/[A-Za-z_][\w-]*/g) || []).forEach(w => keep.add(w));
   });
 
-  // Collect --tw-* variables (first file only, or reset per file - using global map)
-  const varMatches = html.match(/--tw-[a-z0-9-]*/g) || [];
+  // Collect --tw-* variables from CSS only (style blocks and style attributes),
+  // never from prose: a post that writes `--tw-*` must keep saying that
+  const cssText = (html.match(/<style\b[^>]*>[\s\S]*?<\/style>/gi) || []).join('') + (html.match(/\sstyle="[^"]*"/g) || []).join('');
+  const scriptVars = new Set((html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || []).join('').match(/--tw-[a-z0-9-]*[a-z0-9]/g) || []);
+  const varMatches = (cssText.match(/--tw-[a-z0-9-]*[a-z0-9]/g) || []).filter(v => !scriptVars.has(v));
   varMatches.forEach(v => {
     if (!varMap[v]) varMap[v] = getVarShortName(varIdx++);
   });
@@ -282,14 +260,13 @@ function processFile(filePath) {
     }
   });
 
-  // Replace --tw-* variables in HTML and inline styles
-  Object.entries(varMap).forEach(([orig, short]) => {
-    const varRegex = new RegExp(orig.replace(/[-]/g, '\\-'), 'g');
-    if (html.match(varRegex)) {
-      html = html.replace(varRegex, short);
-      modified = true;
-    }
-  });
+  // Replace --tw-* variables inside style blocks and style attributes only
+  const renameVars = (css) => css.replace(/--tw-[a-z0-9-]*[a-z0-9](?![a-z0-9-])/g, v => varMap[v] && !scriptVars.has(v) ? varMap[v] : v);
+  const beforeVars = html;
+  html = html
+    .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, o, css, c) => o + renameVars(css) + c)
+    .replace(/(\sstyle=")([^"]*)(")/g, (m, o, css, c) => o + renameVars(css) + c);
+  if (html !== beforeVars) modified = true;
 
   // Third and fourth passes: rename class selectors, only inside <style> blocks
   // and inside string literals of inline scripts (querySelector arguments)
@@ -447,23 +424,32 @@ function ensureUtf8Meta() {
   }
 }
 
-walkDir('_site');
-updateCSS('_site/assets/css/tailwind.css');
-console.log('Minified ' + idx + ' classes, ' + varIdx + ' CSS variables');
+// POSTBUILD_NO_MINIFY=1 skips every stage that rewrites classes or CSS; the
+// regression harness uses that output as its baseline
+const MINIFY = !process.env.POSTBUILD_NO_MINIFY;
+// POSTBUILD_SKIP=rename,combine skips single stages, for bisecting regressions
+const SKIP = new Set((process.env.POSTBUILD_SKIP || '').split(',').filter(Boolean));
+
+if (MINIFY && !SKIP.has('rename')) {
+  walkDir('_site');
+  updateCSS('_site/assets/css/tailwind.css');
+  console.log('Minified ' + idx + ' classes, ' + varIdx + ' CSS variables');
+}
 
 // Must run before combining: it moves the pre-doctype <style> into <head>,
 // which puts pages in standards mode (case-sensitive class names).
 ensureUtf8Meta();
 
 // Merge classes that appear together into short combo classes (cached in .cache/)
-require('./combine-classes').run({ siteDir: '_site' });
+if (MINIFY && !SKIP.has('combine')) require('./combine-classes').run({ siteDir: '_site' });
+if (MINIFY && !SKIP.has('cssmin')) require('./minify-css').run({ siteDir: '_site' });
 
 require('./inline-icons').run({ siteDir: '_site' });
 require('./hash-assets').run({ siteDir: '_site' });
 
 // Weight budget and dead-selector check. Warn-only until the compressor rewrite
 // (#32) lands; set SITE_CHECK_STRICT=1 to fail the build.
-{
+if (MINIFY) {
   const { spawnSync } = require('child_process');
   const r = spawnSync(process.execPath, [require('path').join(__dirname, 'check-site.mjs'), '_site'], {
     stdio: 'inherit',
