@@ -1,4 +1,5 @@
   <nav class="hx-bar" aria-label="Site">
+    {%- if site.preview %}{% include hx/preview-tape.html %}{% endif %}
     <div class="hx-links">
       {%- for pg in site.data.nav.pages -%}
         {%- assign href = pg.url -%}
