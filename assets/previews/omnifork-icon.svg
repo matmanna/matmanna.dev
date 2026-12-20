@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
+  <style>
+    .ink { fill: #18181b; stroke: #18181b; }
+    .node { fill: #2563eb; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #fafafa; stroke: #fafafa; }
+      .node { fill: #3b82f6; }
+    }
+  </style>
+  <circle class="node" cx="5" cy="5" r="2.5"/>
+  <circle class="node" cx="15" cy="5" r="2.5"/>
+  <circle class="ink" cx="10" cy="15" r="2.5" stroke="none"/>
+  <path class="ink" d="M5 7.5V9a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V7.5M10 12v.5" fill="none" stroke-width="1.5"/>
+</svg>

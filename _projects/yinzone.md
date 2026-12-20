@@ -33,6 +33,10 @@ skills:
     icon: fa-solid fa-diagram-project
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  tint: "#2B2F33"
+  icon: /assets/previews/yinzone-icon.svg
+  video: /assets/previews/yinzone.mp4
 ---
 
 Yinzone is a parcel-level decision-support map for the City of Pittsburgh, built at the AI Horizons 2026 hackathon (Track 3 — Housing Typology, Equity & Climate Matchmaker).

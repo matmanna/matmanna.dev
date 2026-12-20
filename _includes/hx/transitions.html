@@ -1,0 +1,50 @@
+<style>
+  @view-transition { navigation: auto; }
+  .hx [data-vt^="t-"] { width: fit-content; max-width: 100%; }
+  ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+  ::view-transition-old(*):only-child, ::view-transition-new(*):only-child { animation-duration: .2s; }
+  ::view-transition-group(hx-corner) { animation: none; z-index: 100; }
+  ::view-transition-old(hx-corner) { display: none; }
+  ::view-transition-new(hx-corner) { animation: none; }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+</style>
+<script>
+  (function () {
+    var KEY = 'hx-vt';
+    function mark(slug) {
+      if (!slug) return [];
+      var done = [];
+      ['t-', 'i-'].forEach(function (p) {
+        var el = document.querySelector('[data-vt="' + p + slug + '"]');
+        if (el) { el.style.viewTransitionName = p + slug; done.push(el); }
+      });
+      return done;
+    }
+    function clear(els) { els.forEach(function (el) { el.style.viewTransitionName = ''; }); }
+    var picked = null;
+    document.addEventListener('click', function (e) {
+      var l = e.target.closest && e.target.closest('a[href]');
+      if (!l) return;
+      var box = l.closest('li, .hx-card, .hx-latest') || l;
+      var t = box.querySelector('[data-vt^="t-"]') || (box.matches('[data-vt^="t-"]') ? box : null);
+      picked = t ? t.getAttribute('data-vt').slice(2) : null;
+    }, true);
+    addEventListener('pageswap', function (e) {
+      if (!e.viewTransition) return;
+      var own = document.querySelector('.hx-hero [data-vt^="t-"]');
+      var slug = picked || (own && own.getAttribute('data-vt').slice(2));
+      try { sessionStorage.setItem(KEY, JSON.stringify({ slug: slug, t: Date.now() })); } catch (err) {}
+      var els = mark(slug);
+      e.viewTransition.finished.finally(function () { clear(els); });
+    });
+    addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition) return;
+      var got = null;
+      try { got = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (err) {}
+      if (!got || Date.now() - got.t > 4000) return;
+      var els = mark(got.slug);
+      e.viewTransition.finished.finally(function () { clear(els); });
+    });
+  })();
+</script>

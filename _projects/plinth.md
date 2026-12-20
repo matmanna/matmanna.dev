@@ -23,6 +23,10 @@ skills:
     icon: fa-solid fa-code
   - name: Systems Programming
     icon: fa-solid fa-gear
+preview:
+  tint: "#1C1C1C"
+  icon: /assets/previews/plinth-icon.svg
+  video: /assets/previews/plinth.mp4
 ---
 
 plinth is the block a column stands on: the shared foundation for agent harnesses like openmotion and mytholog, covering the parts that don't know what a "timeline" or a "finding" is. The behavior is written in Rust and loaded into Bun or Node as an N-API addon, handling versioned documents, a durable lane-based job runner on SQLite, outbound request policy, prompt assembly and an event bus, with a thin TypeScript layer on top.

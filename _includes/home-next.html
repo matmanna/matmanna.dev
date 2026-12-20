@@ -1,0 +1,140 @@
+{%- assign shown = site.projects | where_exp: "p", "p.hidden != true" | sort: "start_date" | reverse -%}
+{%- assign featured_slugs = site.data.home.featured | map: "slug" -%}
+
+{% include hx/styles.html %}
+
+{%- assign nav = include.nav -%}
+<div class="hx not-prose{% if nav %} hx-nav-{{ nav }}{% endif %}">
+  {%- if nav == "b" -%}
+  {% include hx/bar.html %}
+  {%- endif -%}
+  <aside class="hx-side">
+    <div class="hx-id">
+      <h1 class="no_anchor">Ahoy! I'm Mat,</h1>
+      <p class="tag">an aspiring engineer focused on open protocols, embedded systems, and rapid prototyping. <span class="hx-wins" role="img" aria-label="8 wins">8x<svg aria-hidden="true" focusable="false"><use href="#hx-cup"></use></svg></span></p>
+      {%- if nav == "c" -%}
+      <nav class="hx-chips" aria-label="Site">
+        <a href="/projects">/projects</a><a href="/blog">/blog</a><a href="/now">/now</a><a href="/feed.xml">/subscribe</a>
+        <a class="loud" href="mailto:hi@matmanna.dev"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg>contact</a>
+        <a class="loud" href="https://cv.matmanna.dev"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9 1.5V5h4M6.5 8.5h4M6.5 11h4"/></svg>cv</a>
+        <script>(function(){var o=document.getElementById("theme-toggle");if(o)o.removeAttribute("id")})()</script><span class="hx-toggle" id="theme-toggle" role="button" tabindex="0" aria-label="Change color theme"></span><script>applyTheme()</script>
+      </nav>
+      {%- endif -%}
+    </div>
+    <div>
+      <p class="k">right <code class="mono">:now</code> i'm</p>
+      {% include hx/now-list.html %}
+    </div>
+
+    <figure class="hx-me"><img src="/assets/images/me-golden-gate-px.webp" alt="Mat in front of the Golden Gate Bridge, face pixelated" width="618" height="592" loading="lazy"></figure>
+    <div class="hx-foot">
+      {% include hx/subscribe.html %}
+      {% include hx/elsewhere.html %}
+    </div>
+  </aside>
+
+  <div class="hx-main">
+    <section aria-labelledby="hx-feat">
+      <div class="hx-feat-head">
+        <h2 id="hx-feat" class="no_anchor">stuff i'm proud of <code class="mono">:shipping</code></h2>
+        <a class="hx-heat" href="https://heatmap.shymike.dev?id=U07VA44DNBA&timezone=America%2FNew_York&standalone=true" title="My coding activity this past year, open for each day's details" aria-label="Coding activity heatmap"></a>
+      </div>
+      <div class="hx-cards">
+        {%- for f in site.data.home.featured -%}
+          {%- assign e = shown | where: "slug", f.slug | first -%}
+          {%- if e -%}
+          {%- assign img = e.card_image | default: e.image -%}
+          <article class="hx-card">
+            <a href="{{ e.url | relative_url }}" tabindex="-1" aria-hidden="true" data-vt="i-{{ e.slug }}">{%- if img -%}<img class="shot" src="{{ img | relative_url }}" alt="" width="440" height="360"{% if forloop.index > 2 %} loading="lazy"{% endif %}>{%- endif -%}{%- if e.preview.video -%}<video data-src="{{ e.preview.video | relative_url }}" muted loop playsinline preload="none"></video>{%- endif -%}</a>
+            <div class="txt">
+              <h3 class="no_anchor" data-vt="t-{{ e.slug }}"><a href="{{ e.url | relative_url }}">{{ e.title | strip }}</a></h3>
+              <p class="say">{{ f.blurb | default: e.description }}</p>
+              {%- if f.now -%}<p class="now"><b>now:</b> {{ f.now }}</p>{%- endif -%}
+              {%- if e.links or f.secures -%}
+              <div class="pills">
+                {%- for l in e.links -%}<a href="{{ l.url }}"{% if l.icon contains 'trophy' %} class="prize"{% endif %}>{% include icon.html name=l.icon class="ico" %}{{ l.title | strip }}</a>{%- endfor -%}
+                {%- if f.secures -%}
+                <span class="secures"><span>secures:</span>
+                  {%- for o in f.secures -%}<a href="{{ o.url }}"><img src="/assets/images/orgs/{{ o.logo }}.png" alt="" width="20" height="20">{{ o.name }}</a>{%- endfor -%}
+                </span>
+                {%- endif -%}
+              </div>
+              {%- endif -%}
+            </div>
+          </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+
+    {% include hx/cups.html %}
+    <div class="hx-logs">
+      <section class="hx-log" aria-labelledby="hx-proj">
+        <h2 id="hx-proj" class="no_anchor">everything else i've <code class="mono">:built</code></h2>
+        <ol>
+          {%- for e in shown -%}
+            {%- if featured_slugs contains e.slug -%}{%- continue -%}{%- endif -%}
+            {%- assign img = e.card_image | default: e.image -%}
+            <li{% if e.end_date %} class="over"{% endif %}>
+              <a href="{{ e.url | relative_url }}">
+                <span class="when mono">{{ e.start_date | date: "%b %Y" | downcase }}</span>
+                {%- assign won = "" -%}
+                {%- for l in e.links -%}{%- if l.icon contains "trophy" -%}{%- capture won -%}{{ won }}{% if won != "" %}, {% endif %}{{ l.title | strip }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
+                {%- assign entered = "" -%}
+                {%- for l in e.links -%}{%- if l.icon contains "flag-checkered" -%}{%- assign entered = l.title | strip -%}{%- endif -%}{%- endfor -%}
+                {%- if won != "" -%}<span class="won"><svg aria-hidden="true" focusable="false"><use href="#hx-cup"></use></svg><span class="sr">won: {{ won }}</span></span>
+                {%- elsif entered != "" -%}<span class="won lost"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="l"><g clip-path="url(#hx-cup-l)"><use href="#hx-cup"></use></g></g><g class="r"><g clip-path="url(#hx-cup-r)"><use href="#hx-cup"></use></g></g></svg><span class="sr">entered, did not place: {{ entered }}</span></span>
+                {%- else -%}<span></span>{%- endif -%}
+                <b data-vt="t-{{ e.slug }}">{{ e.title | strip }}</b>
+                <span class="say">{{ e.description | strip }}</span>
+              </a>
+              {%- if img or e.links -%}
+              {%- assign pv = e.preview -%}
+              <div class="hx-pv{% if pv %} rich{% endif %}" aria-hidden="true"{% if pv.tint %} style="--pv-tint: {{ pv.tint }}"{% endif %}>
+                <div class="hx-pv-box">
+                  {%- if img -%}<div class="hx-pv-stage"><img data-src="{{ pv.poster | default: img | relative_url }}" alt="" width="440" height="360">{%- if pv.video -%}<video data-src="{{ pv.video | relative_url }}" muted loop playsinline preload="none"></video><span class="hx-pv-bar"><i></i></span>{%- endif -%}</div>{%- endif -%}
+                  {%- if e.links -%}<div class="hx-pv-links">{%- for l in e.links -%}<a href="{{ l.url }}" tabindex="-1"{% if l.icon contains 'trophy' %} class="prize"{% endif %}>{% include icon.html name=l.icon class="ico" %}{{ l.title | strip }}</a>{%- endfor -%}</div>{%- endif -%}
+                </div>
+                {%- for st in pv.stills -%}<img class="hx-pv-still{% if st.shape == 'wide' %} wide{% endif %}" data-src="{{ st.src | relative_url }}" alt="">{%- endfor -%}
+                {%- if pv.icon -%}<img class="hx-pv-icon" data-src="{{ pv.icon | relative_url }}" alt="">{%- endif -%}
+              </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+        <a class="all" href="/projects">all projects, with details</a>
+      </section>
+
+      <section class="hx-log" aria-labelledby="hx-writ">
+        <h2 id="hx-writ" class="no_anchor">thoughts i've <code class="mono">:written</code></h2>
+        <ol>
+          {%- for e in site.posts -%}
+            <li>
+              <a href="{{ e.url | relative_url }}">
+                <span class="when mono">{{ e.date | date: "%b %-d, %Y" | downcase }}</span>
+                <span></span>
+                <b data-vt="t-{{ e.slug }}">{{ e.title | strip }}</b>
+                <span class="say">{{ e.description | strip }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ol>
+        <a class="all" href="/blog">the blog</a>
+      </section>
+    </div>
+
+    <div class="buttons">
+      {%- for b in site.data.buttons -%}
+        <a href="{{ b.url }}"><img src="{{ b.image }}" alt="{{ b.alt }}" width="88" height="31" loading="lazy"></a>
+      {%- endfor -%}
+      <a class="me" href="https://matmanna.dev"><img src="/assets/badge.png" alt="mat!" width="88" height="31" loading="lazy"></a>
+      <span class="brk" aria-hidden="true"></span><p class="mine">add mine to your site: <code>&lt;a href="https://matmanna.dev"&gt;&lt;img src="https://matmanna.dev/assets/badge.png"&gt;&lt;/a&gt;</code></p>
+    </div>
+    <footer class="hx-colophon">
+      <span>runs on <a href="/projects/doctored.html">doctored</a>, my jekyll theme · built {{ site.time | date: "%b %-d, %Y" | downcase }}{% if site.git.last_commit.short_sha %} from <a href="https://github.com/matmanna/matmanna.dev/commit/{{ site.git.last_commit.long_sha }}"><code>{{ site.git.last_commit.short_sha }}</code></a>{% endif %} · <a href="/feed.xml">rss</a></span>
+    </footer>
+  </div>
+</div>
+
+{% include hx/script.html %}
+{% include hx/corner.html %}

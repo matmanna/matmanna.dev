@@ -1,0 +1,80 @@
+{%- assign posts = site.posts -%}
+{%- assign latest = posts | first -%}
+{%- assign rest = posts | shift -%}
+{%- assign years = rest | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- assign topics = posts | map: "topic" | compact | uniq -%}
+{%- assign tagpool = posts | map: "tags" | join: "," | split: "," -%}
+{%- assign common = "" | split: "" -%}
+{%- assign seen = tagpool | uniq -%}
+{%- for t in seen -%}{%- assign n = tagpool | where_exp: "x", "x == t" | size -%}{%- if n > 1 -%}{%- assign common = common | push: t -%}{%- endif -%}{%- endfor -%}
+{% include hx/styles.html %}
+{% include hx/index-styles.html %}
+<div class="hx not-prose hx-nav-b">
+  {% include hx/bar.html current="blog" %}
+  <aside class="hx-side">
+    {% include hx/identity.html %}
+    {%- assign here = posts | where_exp: "p", "p.external == nil" -%}
+    {%- assign away = posts | where_exp: "p", "p.external" -%}
+    {%- assign words = 0 -%}{%- for p in here -%}{%- assign n = p.content | strip_html | number_of_words -%}{%- assign words = words | plus: n -%}{%- endfor -%}
+    {%- assign first = posts | last -%}
+    <div>
+      <p class="k">by the <code class="mono">:numbers</code></p>
+      <ul class="hx-facts">
+        <li><span class="mono">posts</span>{{ posts.size }} since {{ first.date | date: "%b %Y" | downcase }}</li>
+        <li><span class="mono">here</span>{{ here.size }}, about {{ words | divided_by: 100 | times: 100 }} words</li>
+        {%- if away.size > 0 -%}<li><span class="mono">away</span>{{ away.size }} on {{ away.first.external | split: "/" | slice: 2 | first }}</li>{%- endif -%}
+      </ul>
+    </div>
+    <div>
+      <p class="k">also <code class="mono">:writing</code></p>
+      <p class="one">changelogs for <a href="https://news.hackclub.com/changelogs/">Slacker News</a>, Hack Club's newsroom, which I keep running.</p>
+    </div>
+    <div class="hx-foot">{% include hx/subscribe.html %}{% include hx/elsewhere.html %}</div>
+  </aside>
+
+  <div class="hx-main">
+    <div class="hx-head">
+      <h1 class="no_anchor" style="view-transition-name: section-head">thoughts i've <code class="mono">:written</code></h1>
+      <div class="hx-flags mono" role="group" aria-label="Filter posts">
+        <span>:written</span>
+        <button type="button" data-f="all" aria-pressed="true">--all</button>
+        {%- for t in topics -%}<button type="button" data-f="{{ t }}" aria-pressed="false">--{{ t }}</button>{%- endfor -%}
+        {%- for t in common -%}{%- unless topics contains t -%}<button type="button" data-f="{{ t }}" aria-pressed="false">--{{ t }}</button>{%- endunless -%}{%- endfor -%}
+        <span class="cur" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="hx-none" hidden>Nothing matches that flag yet.</p>
+
+    {%- if latest -%}
+    {%- assign mins = latest.content | strip_html | number_of_words | divided_by: 220 | at_least: 1 -%}
+    <a class="hx-latest" href="{{ latest.url | relative_url }}" data-flags="{{ latest.topic }} {{ latest.tags | join: ' ' }}">
+      <p class="meta mono">{{ latest.date | date: "%b %-d, %Y" | downcase }} · {% if latest.external %}on {{ latest.external | split: "/" | slice: 2 | first }}{% else %}{{ mins }} min{% endif %} · latest</p>
+      <h2 class="no_anchor" data-vt="t-{{ latest.slug }}">{{ latest.title | strip }}</h2>
+      <p>{{ latest.description | remove: "\" | strip }}</p>
+    </a>
+    {%- endif -%}
+
+    {%- for y in years -%}
+    <section class="hx-year" id="y{{ y.name }}" aria-labelledby="h{{ y.name }}">
+      <h2 class="mono no_anchor" id="h{{ y.name }}">{{ y.name }}</h2>
+      <ol>
+        {%- for p in y.items -%}
+          {%- assign mins = p.content | strip_html | number_of_words | divided_by: 220 | at_least: 1 -%}
+          <li class="hx-row hx-post" data-flags="{{ p.topic }} {{ p.tags | join: ' ' }}">
+            <span class="when mono">{{ p.date | date: "%b %-d" | downcase }}</span>
+            <div class="txt">
+              <h3 class="no_anchor" data-vt="t-{{ p.slug }}"><a href="{{ p.url | relative_url }}">{{ p.title | strip }}</a></h3>
+              <p class="say">{{ p.description | remove: "\" | strip }}</p>
+            </div>
+            <span class="len mono">{% if p.external %}on {{ p.external | split: "/" | slice: 2 | first }}{% else %}{{ mins }} min{% endif %}</span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </section>
+    {%- endfor -%}
+    {% include hx/cups.html %}
+  </div>
+</div>
+{% include hx/script.html %}
+{% include hx/filter.html %}
+{% include hx/corner.html %}

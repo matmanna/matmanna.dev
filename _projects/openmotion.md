@@ -18,6 +18,8 @@ skills:
     icon: fa-solid fa-code
   - name: Media Pipelines
     icon: fa-solid fa-palette
+preview:
+  icon: /assets/previews/openmotion-icon.webp
 ---
 
 openmotion makes short vertical videos (such as "day one of building X" clips and launch videos) together with Claude. You describe the video, record your own voice, drop in screenshots, GIFs and sounds, and leave timestamped comments on any subtitle, visual, shot or frame. Claude edits the timeline and the preview updates, with every change saved as a version you can go back to.

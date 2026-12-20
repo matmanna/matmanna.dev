@@ -34,6 +34,10 @@ skills:
     icon: fa-solid fa-layer-group
   - name: Information Architecture
     icon: fa-solid fa-sitemap
+preview:
+  tint: "#030617"
+  icon: /assets/previews/regreso-icon.svg
+  video: /assets/previews/regreso.mp4
 ---
 
 Regreso focuses on helping users get back to important destinations later, with map-style organization, tag-based discovery, and flexible workflows oriented around search and retrieval.

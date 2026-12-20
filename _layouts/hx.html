@@ -1,0 +1,15 @@
+---
+layout: compress
+---
+
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body class="hx-body dark:text-primary-300 text-primary-700 dark:bg-primary-900 bg-primary-100 font-display">
+  <main class="hx-root">
+    {% capture anchor_svg %}{% include icon.html name="fa-anchor" class="w-3 h-3 inline-block" %}{% endcapture %}
+    {% include anchor_headings.html html=content anchorBody=anchor_svg anchorClass="content-center" %}
+  </main>
+  {% include toggle-theme.html %}
+</body>
+</html>

@@ -28,6 +28,9 @@ skills:
     icon: fa-solid fa-puzzle-piece
   - name: Pixel Art
     icon: fa-solid fa-palette
+preview:
+  tint: "#18151C"
+  video: /assets/previews/oliver-the-dice-master.mp4
 ---
 
 Oliver the Dice Master was a 48-hour GMTK 2022 project and one of the earlier jam titles in this portfolio.

@@ -30,6 +30,8 @@ skills:
     icon: fa-solid fa-industry
   - name: Embedded Systems
     icon: fa-solid fa-microchip
+preview:
+  video: /assets/previews/o-fn.mp4
 ---
 
 O-FN is a competition-backed physical-computing project combining code, hardware, and community-focused game design.

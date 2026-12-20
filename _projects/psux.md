@@ -23,6 +23,9 @@ skills:
     icon: fa-solid fa-diagram-project
   - name: Full-stack Web
     icon: fa-solid fa-layer-group
+preview:
+  tint: "#0A0A0A"
+  video: /assets/previews/psux.mp4
 ---
 
 PSUx puts Penn State in one place: an "everything" command palette for courses, people, buildings, dining and campus links. It brings in LionPATH course schedules and the faculty teaching them each term, Rate My Professors ratings and trends, and majors, minors, certificates and colleges.

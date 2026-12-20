@@ -1,0 +1,80 @@
+<head>
+    <title>{{ page.title }} | {{ site.title }}</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        function applyTheme(newTheme, triggeredByDropdown = false) {
+            const th = localStorage.theme || 'mocha';
+            const isMocha = th == 'mocha';
+            const isInvert = th == 'invert';
+            const isDarkMode = isMocha || (isInvert && window.matchMedia('(prefers-color-scheme: dark)').matches) || newTheme === 'dark' || (th == 'dark' && !(newTheme === 'light')) || (th == 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            document.documentElement.classList.toggle('mocha', isMocha);
+            document.documentElement.classList.toggle('inverted', isInvert);
+
+            const toggle = document.getElementById('theme-toggle');
+            const dropdown = document.getElementById('theme-dropdown');
+
+            if (toggle) {
+                toggle.innerHTML =
+                    th == "invert"
+                        ? '<svg class="icon-fa w-4 h-4 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>'
+                        : th == "mocha"
+                        ? '<svg class="icon-fa w-4 h-4 inline-block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 2.5 8.6 7a11.5 11.5 0 0 1 6.8 0L20 2.5l.9 8.2A8.6 8.6 0 0 1 22 15c0 4.4-4.5 7.5-10 7.5S2 19.4 2 15c0-1.6.4-3 1.1-4.3z"/><circle cx="8.4" cy="14" r="1.4" fill="var(--hx-cat-eye, #1e1e2e)"/><circle cx="15.6" cy="14" r="1.4" fill="var(--hx-cat-eye, #1e1e2e)"/><path d="M10.8 17.1h2.4L12 18.4z" fill="var(--hx-cat-eye, #1e1e2e)"/></svg>'
+                        : th == "dark"
+                        ? '{% capture t %}{% include icon.html name="fa-moon" class="w-4 h-4 inline-block" %}{% endcapture %}{{ t | strip_newlines }}'
+                        : th == "system"
+                        ? '{% capture t %}{% include icon.html name="fa-laptop" class="w-4 h-4 inline-block" %}{% endcapture %}{{ t | strip_newlines }}'
+                        : '{% capture t %}{% include icon.html name="fa-sun" class="w-4 h-4 inline-block" %}{% endcapture %}{{ t | strip_newlines }}';
+            }
+            if (dropdown) {
+                if (!triggeredByDropdown) {
+                    dropdown.dataset.changed = new Date().toISOString();
+                }
+                dropdown.value = th;
+            }
+        }
+        applyTheme();
+    </script>
+    {%- assign palette = site.color | default: 'stone' -%}
+    {% include palette_styles.html palette=palette %}
+    {% include mocha-palette.html %}
+    <style>html.inverted { filter: invert(1) hue-rotate(180deg); background: #fff; } html.inverted :is(img, video, picture, canvas, iframe, [role="img"], .hx-heat):not(:is(img, video, picture, canvas, iframe, [role="img"], .hx-heat) *) { filter: invert(1) hue-rotate(180deg); }</style>
+    <style>
+        a[href^="http://"]:not(.no-external-icon):not([data-no-external-icon])::after,
+        a[href^="https://"]:not(.no-external-icon):not([data-no-external-icon])::after {
+            content: "↗" !important;
+            font-family: inherit !important;
+            margin-left: 3px;
+            padding-left: 3px;
+            text-decoration: none;
+        }
+
+        .icon-fa {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+            vertical-align: -0.125em;
+            fill: currentColor;
+            overflow: visible;
+        }
+
+        .icon-fa.w-3.h-3 {
+            width: 0.75rem;
+            height: 0.75rem;
+        }
+
+        .icon-fa.w-4.h-4 {
+            width: 1rem;
+            height: 1rem;
+        }
+    </style>
+    <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" type="image/x-icon">
+        {% if site.analytics %}
+{% include analytics.html %}
+        {% endif %}
+    {% seo %}
+    {% include hx/transitions.html %}
+</head>

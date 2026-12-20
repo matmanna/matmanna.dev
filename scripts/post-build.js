@@ -139,6 +139,97 @@ function minifyInlineScripts(html) {
   });
 }
 
+// renames class selectors inside one chunk of CSS or one script string literal;
+// running it over the whole page also rewrote prose and JS such as window.location
+function renameSelectors(html, keep) {
+// Third pass: replace in ALL CSS
+Object.entries(classMap).forEach(([orig, short]) => {
+  if (shouldSkip(orig) || keep.has(orig)) return;
+
+  // For regular classes: escape dashes, NOT brackets (CSS keeps them as-is)
+  let escaped = orig.replace(/-/g, String.raw`\-`);
+
+  // 1. Base class: .flex-row → .c6
+  const basePattern = String.raw`\.` + escaped;
+  const baseRegex = new RegExp(basePattern + '(?=[{:, >.)\[~+])', 'g');
+  html = html.replace(baseRegex, '.' + short);
+
+  // 2. Dark variant: .dark\:flex-row → .c6  
+  if (orig.startsWith('dark:')) {
+    const baseClass = orig.slice(5);
+    let baseEscaped = baseClass.replace(/-/g, String.raw`\-`);
+    const darkPattern = String.raw`\.dark\\:` + baseEscaped;
+    const darkRegex = new RegExp(darkPattern + '(?=[{:, >.)\[~+])', 'g');
+    html = html.replace(darkRegex, '.' + short);
+  }
+
+  // 3. Responsive variant
+  if (orig.match(/^(sm|md|lg|xl|2xl):/)) {
+    const baseClass = orig.replace(/^(sm|md|lg|xl|2xl):/, '');
+    const prefix = orig.match(/^(sm|md|lg|xl|2xl):/)[1];
+    const baseEscaped = baseClass.replace(/-/g, String.raw`\-`);
+
+    const respPattern = String.raw`\.` + prefix + String.raw`\\:` + baseEscaped;
+    const respRegex = new RegExp(respPattern + '(?=[{:, >.)\[~+])', 'g');
+    html = html.replace(respRegex, '.' + short);
+  }
+
+  // 4. Arbitrary value classes: w-[88px], max-w-[80ch], border-t-[6px]
+  // In CSS: brackets are escaped as \[ and \], % is escaped as \%
+  if (orig.includes('[')) {
+    // Build the EXACT string as it appears in CSS
+    // CSS has: max-w-\[85ch\]  (literal backslash before [ and ])
+    // In regex, to match literal backslash + [, we need: \\\[
+    // But in JS string, that's '\\\\[' (two backslashes in string = one in regex)
+    const cssClass = orig.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
+    const arbiPattern = '.' + cssClass;
+    const arbiRegex = new RegExp(arbiPattern + '(?=[{:, >.)\[~+])', 'g');
+    html = html.replace(arbiRegex, '.' + short);
+
+    // Dark + arbitrary
+    if (orig.startsWith('dark:')) {
+      const baseClass = orig.slice(5);
+      const cssClass2 = baseClass.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
+      const darkArbiPattern = '.dark\\\\:' + cssClass2;
+      const darkArbiRegex = new RegExp(darkArbiPattern + '(?=[{:, >.)\[~+])', 'g');
+      html = html.replace(darkArbiRegex, '.' + short);
+    }
+
+    // Responsive + arbitrary
+    if (orig.match(/^(sm|md|lg|xl|2xl):/)) {
+      const baseClass = orig.replace(/^(sm|md|lg|xl|2xl):/, '');
+      const prefix = orig.match(/^(sm|md|lg|xl|2xl):/)[1];
+      const cssClass2 = baseClass.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
+      const respArbiPattern = '.' + prefix + '\\\\:' + cssClass2;
+      const respArbiRegex = new RegExp(respArbiPattern + '(?=[{:, >.)\[~+])', 'g');
+      html = html.replace(respArbiRegex, '.' + short);
+    }
+  }
+});
+
+// Fourth pass: handle CSS selectors with no- prefix classes
+// e.g., a:not(.no-external-icon) → a:not(.cXX)
+// e.g., a[data-no-external-icon] → a[data-cXX]
+Object.entries(classMap).forEach(([orig, short]) => {
+  if (orig.startsWith('no-') && !keep.has(orig)) {
+    // Replace .no-external-icon in CSS selectors
+    const escaped = orig.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const selectorRegex = new RegExp('\\.' + escaped + '(?=[^a-zA-Z0-9]|$)', 'g');
+    html = html.replace(selectorRegex, '.' + short);
+
+    // Also replace data-no-external-icon in attribute selectors: [data-no-external-icon] → [data-cXX]
+    const attrRegex = new RegExp('\\[data-' + escaped + '\\]', 'g');
+    html = html.replace(attrRegex, '[data-' + short + ']');
+
+    // And data-no-external-icon="..." in HTML: data-no-external-icon="..." → data-cXX="..."
+    const htmlAttrRegex = new RegExp('data-' + escaped + '=', 'g');
+    html = html.replace(htmlAttrRegex, 'data-' + short + '=');
+  }
+});
+
+  return html;
+}
+
 function processFile(filePath) {
   let html = fs.readFileSync(filePath, 'utf8');
   let modified = false;
@@ -151,6 +242,13 @@ function processFile(filePath) {
 
   const matches = html.match(/class="[^"]+"/g) || [];
 
+  // classes named anywhere in an inline script keep their names on this page,
+  // so querySelector strings and classList calls still match after minifying
+  const keep = new Set();
+  (html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) || []).forEach(block => {
+    (block.match(/[A-Za-z_][\w-]*/g) || []).forEach(w => keep.add(w));
+  });
+
   // Collect --tw-* variables (first file only, or reset per file - using global map)
   const varMatches = html.match(/--tw-[a-z0-9-]*/g) || [];
   varMatches.forEach(v => {
@@ -161,7 +259,7 @@ function processFile(filePath) {
   matches.forEach(m => {
     const arr = m.slice(7, -1).split(' ').filter(c => c);
     arr.forEach(c => {
-      if (!shouldSkip(c) && !classMap[c]) classMap[c] = 'c' + idx++;
+      if (!shouldSkip(c) && !keep.has(c) && !classMap[c]) classMap[c] = 'c' + idx++;
     });
   });
 
@@ -177,7 +275,7 @@ function processFile(filePath) {
   // Second pass: replace classes in HTML
   matches.forEach(m => {
     const arr = m.slice(7, -1).split(' ').filter(c => c);
-    const newArr = arr.map(c => shouldSkip(c) ? c : classMap[c]);
+    const newArr = arr.map(c => shouldSkip(c) || keep.has(c) ? c : classMap[c]);
     if (newArr.join(' ') !== arr.join(' ')) {
       html = html.replace(m, 'class="' + newArr.join(' ') + '"');
       modified = true;
@@ -193,90 +291,13 @@ function processFile(filePath) {
     }
   });
 
-  // Third pass: replace in ALL CSS
-  Object.entries(classMap).forEach(([orig, short]) => {
-    if (shouldSkip(orig)) return;
-
-    // For regular classes: escape dashes, NOT brackets (CSS keeps them as-is)
-    let escaped = orig.replace(/-/g, String.raw`\-`);
-
-    // 1. Base class: .flex-row → .c6
-    const basePattern = String.raw`\.` + escaped;
-    const baseRegex = new RegExp(basePattern + '(?=[{:, >.])', 'g');
-    html = html.replace(baseRegex, '.' + short);
-
-    // 2. Dark variant: .dark\:flex-row → .c6  
-    if (orig.startsWith('dark:')) {
-      const baseClass = orig.slice(5);
-      let baseEscaped = baseClass.replace(/-/g, String.raw`\-`);
-      const darkPattern = String.raw`\.dark\\:` + baseEscaped;
-      const darkRegex = new RegExp(darkPattern + '(?=[{:, >.])', 'g');
-      html = html.replace(darkRegex, '.' + short);
-    }
-
-    // 3. Responsive variant
-    if (orig.match(/^(sm|md|lg|xl|2xl):/)) {
-      const baseClass = orig.replace(/^(sm|md|lg|xl|2xl):/, '');
-      const prefix = orig.match(/^(sm|md|lg|xl|2xl):/)[1];
-      const baseEscaped = baseClass.replace(/-/g, String.raw`\-`);
-
-      const respPattern = String.raw`\.` + prefix + String.raw`\\:` + baseEscaped;
-      const respRegex = new RegExp(respPattern + '(?=[{:, >.])', 'g');
-      html = html.replace(respRegex, '.' + short);
-    }
-
-    // 4. Arbitrary value classes: w-[88px], max-w-[80ch], border-t-[6px]
-    // In CSS: brackets are escaped as \[ and \], % is escaped as \%
-    if (orig.includes('[')) {
-      // Build the EXACT string as it appears in CSS
-      // CSS has: max-w-\[85ch\]  (literal backslash before [ and ])
-      // In regex, to match literal backslash + [, we need: \\\[
-      // But in JS string, that's '\\\\[' (two backslashes in string = one in regex)
-      const cssClass = orig.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
-      const arbiPattern = '.' + cssClass;
-      const arbiRegex = new RegExp(arbiPattern + '(?=[{:, >.])', 'g');
-      html = html.replace(arbiRegex, '.' + short);
-
-      // Dark + arbitrary
-      if (orig.startsWith('dark:')) {
-        const baseClass = orig.slice(5);
-        const cssClass2 = baseClass.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
-        const darkArbiPattern = '.dark\\\\:' + cssClass2;
-        const darkArbiRegex = new RegExp(darkArbiPattern + '(?=[{:, >.])', 'g');
-        html = html.replace(darkArbiRegex, '.' + short);
-      }
-
-      // Responsive + arbitrary
-      if (orig.match(/^(sm|md|lg|xl|2xl):/)) {
-        const baseClass = orig.replace(/^(sm|md|lg|xl|2xl):/, '');
-        const prefix = orig.match(/^(sm|md|lg|xl|2xl):/)[1];
-        const cssClass2 = baseClass.replace(/\[/g, '\\\\[').replace(/\]/g, '\\\\]').replace(/%/g, '\\\\%');
-        const respArbiPattern = '.' + prefix + '\\\\:' + cssClass2;
-        const respArbiRegex = new RegExp(respArbiPattern + '(?=[{:, >.])', 'g');
-        html = html.replace(respArbiRegex, '.' + short);
-      }
-    }
-  });
-
-  // Fourth pass: handle CSS selectors with no- prefix classes
-  // e.g., a:not(.no-external-icon) → a:not(.cXX)
-  // e.g., a[data-no-external-icon] → a[data-cXX]
-  Object.entries(classMap).forEach(([orig, short]) => {
-    if (orig.startsWith('no-')) {
-      // Replace .no-external-icon in CSS selectors
-      const escaped = orig.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const selectorRegex = new RegExp('\\.' + escaped + '(?=[^a-zA-Z0-9]|$)', 'g');
-      html = html.replace(selectorRegex, '.' + short);
-
-      // Also replace data-no-external-icon in attribute selectors: [data-no-external-icon] → [data-cXX]
-      const attrRegex = new RegExp('\\[data-' + escaped + '\\]', 'g');
-      html = html.replace(attrRegex, '[data-' + short + ']');
-
-      // And data-no-external-icon="..." in HTML: data-no-external-icon="..." → data-cXX="..."
-      const htmlAttrRegex = new RegExp('data-' + escaped + '=', 'g');
-      html = html.replace(htmlAttrRegex, 'data-' + short + '=');
-    }
-  });
+  // Third and fourth passes: rename class selectors, only inside <style> blocks
+  // and inside string literals of inline scripts (querySelector arguments)
+  const before = html;
+  html = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, block => renameSelectors(block, keep));
+  html = html.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, open, code, close) =>
+    open + code.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, lit => renameSelectors(lit, keep)) + close);
+  if (html !== before) modified = true;
 
   // 5. Class-combination merging runs as a separate global pass (see ./combine-classes)
   // at the end of the script, after every file is minified.

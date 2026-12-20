@@ -23,6 +23,8 @@ skills:
     icon: fa-solid fa-cubes
   - name: Integration
     icon: fa-solid fa-plug
+preview:
+  video: /assets/previews/the-twist.mp4
 ---
 
 The Twist extends amplifier tooling with automation-oriented UX, especially around remote operation and playlist-style preset management.

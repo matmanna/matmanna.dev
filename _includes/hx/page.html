@@ -1,0 +1,24 @@
+{% include hx/styles.html %}
+{% include hx/index-styles.html %}
+{% include hx/entry-styles.html %}
+<div class="hx not-prose hx-nav-b hx-entry">
+  {% include hx/bar.html current=include.current %}
+  <aside class="hx-side">
+    {% include hx/identity.html %}
+    <div class="hx-foot">{% include hx/subscribe.html %}{% include hx/elsewhere.html %}</div>
+  </aside>
+  <div class="hx-main">
+    <article>
+      <header class="hx-hero">
+        <div>
+          <h1 class="no_anchor">{{ page.title | strip }}</h1>
+          {%- if page.description -%}<p class="say">{{ page.description | strip }}</p>{%- endif -%}
+        </div>
+      </header>
+      <div class="hx-prose">{{ include.body }}</div>
+    </article>
+    {% include hx/cups.html %}
+  </div>
+</div>
+{% include hx/script.html %}
+{% include hx/corner.html %}

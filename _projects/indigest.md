@@ -17,5 +17,9 @@ links:
   - title: src
     url: https://github.com/matmanna/indigest
     icon: fa-brands fa-github
+preview:
+  tint: "#000000"
+  icon: /assets/previews/indigest-icon.webp
+  video: /assets/previews/indigest.mp4
 ---
 

@@ -23,6 +23,9 @@ skills:
     icon: fa-solid fa-paintbrush
   - name: Frontend Architecture
     icon: fa-solid fa-code
+preview:
+  tint: "#1D1916"
+  video: /assets/previews/doctored.mp4
 ---
 
 Doctored is a customizable Jekyll theme designed for distinctive personal publishing, including multi-page content structures, rich markdown support, and a broad visual theming system.
