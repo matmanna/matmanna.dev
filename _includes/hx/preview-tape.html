@@ -1,0 +1,21 @@
+<div class="hx-tape" aria-hidden="true"><div class="hx-tape-run"><div><span>you are viewing an upcoming version of matmanna.dev!</span><span>you are viewing an upcoming version of matmanna.dev!</span><span>you are viewing an upcoming version of matmanna.dev!</span></div><div><span>you are viewing an upcoming version of matmanna.dev!</span><span>you are viewing an upcoming version of matmanna.dev!</span><span>you are viewing an upcoming version of matmanna.dev!</span></div></div></div>
+<style>
+  .hx-nav-b .hx-bar { position: relative; }
+  .hx-nav-b .hx-side { z-index: 2; }
+  body.hx-body { overflow-x: clip; }
+  .hx-tape { position: absolute; z-index: 1; left: -3rem; top: 3.5rem; width: 80rem; height: 1.3rem; transform-origin: 0 50%; transform: rotate(-6deg);
+    display: flex; align-items: center; overflow: hidden; pointer-events: none; box-shadow: 0 1px 3px rgb(0 0 0 / .35);
+    background: repeating-linear-gradient(-45deg, #1c1917 0 4px, transparent 4px 9px) top / 100% 3px no-repeat, repeating-linear-gradient(-45deg, #1c1917 0 4px, transparent 4px 9px) bottom / 100% 3px no-repeat, #f2c230; }
+  .hx-tape-run { display: flex; width: max-content; animation: hx-tape-run 40s linear infinite; }
+  .hx-tape-run > div { display: flex; flex: none; }
+  .hx-tape span { color: #1c1917; font: 600 .68rem/1 ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace; letter-spacing: .08em; white-space: nowrap; }
+  .hx-tape span::after { content: "\2022"; margin: 0 1.1rem; }
+  @keyframes hx-tape-run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .hx-tape-run { animation: none; } }
+  @media (min-width: 1201px) and (max-width: 1500px) { .hx-tape { transform: rotate(-9deg); top: 4.4rem; } }
+  @media (max-width: 1200px) {
+    .hx-nav-b .hx-bar { flex-wrap: wrap; }
+    .hx-tape { position: static; order: -1; flex: 0 0 calc(100% + 2.5rem); width: auto; margin: -.7rem -1.25rem .7rem; height: 1.3rem; transform: none; box-shadow: none; min-width: 0; }
+    .hx-tape span { font-size: .62rem; }
+  }
+</style>

@@ -2,10 +2,12 @@
 //
 // 1. Weight budget: what the homepage loads before any interaction must stay
 //    under BUDGET_KB, with text compressed the way Cloudflare serves it.
-// 2. Dead selectors: a selector in a <style> block inside <body> fails when it
-//    names a class that no built page uses and no inline script mentions.
+// 2. With --selectors: a selector in a <style> block inside <body> fails when
+//    it names a class that no built page uses and no inline script mentions.
+//    Meant for uncompressed output; compressed pages keep harmless leftover
+//    rules, and scripts/regress-compress.mjs checks compressor correctness.
 //
-// Usage: node scripts/check-site.mjs [siteDir] [--json]
+// Usage: node scripts/check-site.mjs [siteDir] [--json] [--selectors]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +20,7 @@ import selectorParser from 'postcss-selector-parser';
 const args = process.argv.slice(2);
 const SITE = path.resolve(args.find((a) => !a.startsWith('--')) || '_site');
 const JSON_OUT = args.includes('--json');
+const SELECTORS = args.includes('--selectors');
 const BUDGET_KB = Number(process.env.WEIGHT_BUDGET_KB || 100);
 // requests to other hosts can't be measured at build time; count them at a fixed size
 const EXTERNAL_KB = 3;
@@ -172,7 +175,7 @@ function deadSelectors(files) {
 const home = path.join(SITE, 'index.html');
 const rows = initialRequests(home).sort((a, b) => b.bytes - a.bytes);
 const total = rows.reduce((s, r) => s + r.bytes, 0);
-const dead = deadSelectors(walkHtml(SITE).filter((f) => !f.includes(`${path.sep}assets${path.sep}`)));
+const dead = !SELECTORS ? [] : deadSelectors(walkHtml(SITE).filter((f) => !f.includes(`${path.sep}assets${path.sep}`)));
 const missing = rows.filter((r) => r.missing);
 
 if (JSON_OUT) {
@@ -185,8 +188,8 @@ if (JSON_OUT) {
   if (dead.length) {
     console.log(`${dead.length} selector(s) match nothing in the built pages:`);
     for (const d of dead.slice(0, 40)) console.log(`  ${d.selector}   (no element has .${d.missing.join(', .')}; in ${d.pages} page${d.pages > 1 ? 's' : ''}, e.g. ${d.example})`);
-  } else {
-    console.log('selectors: every rule in page styles matches something');
+  } else if (SELECTORS) {
+    console.log('selectors: every class named in page styles exists');
   }
 }
 
