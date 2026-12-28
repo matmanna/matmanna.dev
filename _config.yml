@@ -48,3 +48,5 @@ sass:
 exclude:
   - PRODUCT.md
   - DESIGN.md
+
+preview: true
