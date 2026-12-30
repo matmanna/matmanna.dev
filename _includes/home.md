@@ -29,7 +29,7 @@ an aspiring engineer focused on open protocols, embedded systems, and rapid prot
   <a href="https://tangled.sh/matmanna" data-no-external-icon rel="nofollow">
     <img src="/assets/images/badges/social/tangled-badge.svg" alt="Tangled badge" width="57" height="20">
   </a>
-  <a href="https://x.com/matmanna_" data-no-external-icon rel="nofollow">
+  <a href="https://x.com/matmanna" data-no-external-icon rel="nofollow">
     <img src="/assets/images/badges/social/x-badge.svg" alt="X badge" width="35" height="20">
   </a>
   <a href="https://bsky.app/profile/matmanna.dev" data-no-external-icon rel="nofollow">

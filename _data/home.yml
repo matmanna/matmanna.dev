@@ -29,7 +29,7 @@ badges:
   - { href: "https://linkedin.com/in/matmanna", src: linkedin, alt: LinkedIn, w: 37 }
   - { href: "https://bsky.app/profile/matmanna.dev", src: bluesky, alt: Bluesky, w: 47 }
   - { href: "https://tangled.sh/matmanna", src: tangled, alt: Tangled, w: 57 }
-  - { href: "https://x.com/matmanna_", src: x, alt: X, w: 35 }
+  - { href: "https://x.com/matmanna", src: x, alt: X, w: 35 }
   - { href: "https://devpost.com/matmanna", src: devpost, alt: Devpost, w: 51 }
   - { href: "https://matmanna.itch.io/", src: itch, alt: Itch.io, w: 49 }
   - { href: "https://pypi.org/user/matmanna/", src: pypi, alt: PyPI, w: 51 }
